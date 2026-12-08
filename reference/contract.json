@@ -1,0 +1,378 @@
+{
+  "edition": "T\u00fcrkiye",
+  "exchange_schema": "crp445.studio-exchange/2",
+  "currency_fixture": {
+    "id": "TRY_K1_2026_12_03",
+    "as_of": "2026-12-03",
+    "gross_m2": 3000,
+    "sellable_m2": 2400,
+    "sale_kurus_per_sellable_m2": 3000000,
+    "core_kurus_per_gross_m2": 1500000,
+    "allowance_kurus": 800000000
+  },
+  "specimen_marker": "CRP445_READ_ONLY_SETUP_SPECIMEN",
+  "project_units": "m",
+  "documents": [
+    "SETUP_PROMPT.md",
+    "prompts/AUTHORSHIP.md",
+    "README.md",
+    "Cargo.toml",
+    "Cargo.lock",
+    "docs/SPEC.md",
+    "docs/TEAM.md",
+    "docs/HANDCHECK.md",
+    "docs/DECISION.md",
+    "docs/RECOVERY.md",
+    "docs/AUDIT.md",
+    "docs/exports/project.json",
+    "docs/exports/exchange.json",
+    "docs/exports/board.pdf",
+    "docs/exports/drawing.pdf",
+    "docs/exports/model_3d.json",
+    "AGENTS.md",
+    "context/SKILLS.md",
+    "context/PLAN.md",
+    "context/MEMORY.md",
+    "prompts/PROMPTS.md",
+    "context/ANTI_AMNESIA.md"
+  ],
+  "screenshots": [
+    "docs/screenshots/01_existing.png",
+    "docs/screenshots/02_alternative_a.png",
+    "docs/screenshots/03_alternative_b.png",
+    "docs/screenshots/04_live_check.png",
+    "docs/screenshots/05_project_roundtrip.png",
+    "docs/screenshots/06_vector_export.png"
+  ],
+  "drawing": [
+    "docs/exports/drawing.svg",
+    "docs/exports/drawing.pdf"
+  ],
+  "model_3d": {
+    "path": "docs/exports/model_3d.json",
+    "schema": "crp445.scene/1",
+    "units": "m"
+  },
+  "print": {
+    "path": "docs/exports/drawing.pdf",
+    "landscape_mm": [
+      420,
+      297
+    ],
+    "sheets": 2
+  },
+  "phases": [
+    {
+      "id": "P00",
+      "name": "setup",
+      "prompt": "SETUP_PROMPT.md",
+      "paths": [
+        "AGENTS.md",
+        "CLAUDE.md (if used)",
+        "README.md",
+        ".gitignore",
+        "context/",
+        "docs/",
+        "prompts/",
+        "reference/",
+        "src/ (empty)",
+        "tests/fixtures/ (empty)"
+      ],
+      "optional": false
+    },
+    {
+      "id": "P01",
+      "name": "context",
+      "prompt": "prompts/P01_context.md",
+      "paths": [
+        ".gitignore",
+        "Cargo.toml",
+        "Cargo.lock",
+        "src/",
+        "web/",
+        "assets/",
+        "README.md",
+        "context/"
+      ],
+      "optional": false
+    },
+    {
+      "id": "P02",
+      "name": "plan",
+      "prompt": "prompts/P02_plan.md",
+      "paths": [
+        "docs/SPEC.md",
+        "docs/HANDCHECK.md",
+        "docs/site/",
+        "context/",
+        "tests/fixtures/"
+      ],
+      "optional": false
+    },
+    {
+      "id": "P03",
+      "name": "tests",
+      "prompt": "prompts/P03_tests.md",
+      "paths": [
+        "tests/",
+        "src/",
+        "Cargo.toml",
+        "Cargo.lock"
+      ],
+      "optional": false
+    },
+    {
+      "id": "P04",
+      "name": "geometry",
+      "prompt": "prompts/P04_geometry.md",
+      "paths": [
+        "src/",
+        "tests/"
+      ],
+      "optional": false
+    },
+    {
+      "id": "P05",
+      "name": "editor",
+      "prompt": "prompts/P05_editor.md",
+      "paths": [
+        "src/",
+        "web/"
+      ],
+      "optional": false
+    },
+    {
+      "id": "P06",
+      "name": "drawing",
+      "prompt": "prompts/P06_drawing.md",
+      "paths": [
+        "src/",
+        "web/",
+        "docs/screenshots/"
+      ],
+      "optional": false
+    },
+    {
+      "id": "P07",
+      "name": "instruments",
+      "prompt": "prompts/P07_instruments.md",
+      "paths": [
+        "src/",
+        "web/",
+        "tests/",
+        "docs/DECISION.md",
+        "docs/screenshots/"
+      ],
+      "optional": false
+    },
+    {
+      "id": "P08",
+      "name": "exchange",
+      "prompt": "prompts/P08_exchange.md",
+      "paths": [
+        "src/",
+        "web/",
+        "tests/",
+        "docs/exports/",
+        "docs/SPEC.md"
+      ],
+      "optional": false
+    },
+    {
+      "id": "P09",
+      "name": "signature",
+      "prompt": "prompts/P09_signature.md",
+      "paths": [
+        "src/",
+        "web/",
+        "tests/",
+        "docs/DECISION.md"
+      ],
+      "optional": true
+    },
+    {
+      "id": "P10",
+      "name": "harden",
+      "prompt": "prompts/P10_harden.md",
+      "paths": [
+        "src/",
+        "web/",
+        "tests/",
+        "docs/screenshots/",
+        "docs/DECISION.md"
+      ],
+      "optional": false
+    },
+    {
+      "id": "P11",
+      "name": "coldstart",
+      "prompt": "prompts/P11_coldstart.md",
+      "paths": [
+        "README.md",
+        "docs/RECOVERY.md",
+        "docs/TEAM.md"
+      ],
+      "optional": false
+    },
+    {
+      "id": "P12",
+      "name": "audit",
+      "prompt": "prompts/P12_audit.md",
+      "paths": [
+        "src/",
+        "web/",
+        "tests/",
+        "docs/AUDIT.md",
+        "docs/DECISION.md",
+        "docs/screenshots/",
+        "docs/exports/"
+      ],
+      "optional": false
+    },
+    {
+      "id": "P13",
+      "name": "package",
+      "prompt": "prompts/P13_package.md",
+      "paths": [
+        "README.md",
+        "docs/TEAM.md",
+        "docs/screenshots/",
+        "docs/exports/",
+        "docs/evidence/release.json"
+      ],
+      "optional": false
+    }
+  ],
+  "types": {
+    "01": {
+      "key": "parcel.frontage_a_m",
+      "unit": "m",
+      "value": 15.0
+    },
+    "02": {
+      "key": "map.scale_px_per_m",
+      "unit": "px/m",
+      "value": 8.0
+    },
+    "03": {
+      "key": "ramp.running_grade_pct",
+      "unit": "%",
+      "value": 5.0
+    },
+    "04": {
+      "key": "grade.fill_m3",
+      "unit": "m3",
+      "value": 20.0
+    },
+    "05": {
+      "key": "mass.gfa_m2",
+      "unit": "m2",
+      "value": 3263.0
+    },
+    "06": {
+      "key": "envelope.area_m2",
+      "unit": "m2",
+      "value": 608.0
+    },
+    "07": {
+      "key": "shade.projection_m",
+      "unit": "m",
+      "value": 12.0
+    },
+    "08": {
+      "key": "street.mean_height_width_ratio",
+      "unit": "ratio",
+      "value": 1.0
+    },
+    "09": {
+      "key": "parking.footprint_b_m2",
+      "unit": "m2",
+      "value": 300.0
+    },
+    "10": {
+      "key": "density.gross_homes_ha",
+      "unit": "homes/ha",
+      "value": 30.0
+    },
+    "11": {
+      "key": "phasing.end_population",
+      "unit": "persons",
+      "value": 1500.0
+    },
+    "12": {
+      "key": "housing.required_gfa_m2",
+      "unit": "m2",
+      "value": 4187.5
+    },
+    "13": {
+      "key": "frontage.active_length_m",
+      "unit": "m",
+      "value": 60.0
+    },
+    "14": {
+      "key": "square.event_overlap_m2",
+      "unit": "m2",
+      "value": 144.0
+    },
+    "15": {
+      "key": "street.allocated_width_m",
+      "unit": "m",
+      "value": 16.0
+    },
+    "16": {
+      "key": "walk.shortcut_length_m",
+      "unit": "m",
+      "value": 160.0
+    },
+    "17": {
+      "key": "ped.net_width_m",
+      "unit": "m",
+      "value": 2.6
+    },
+    "18": {
+      "key": "arrivals.mean_bays",
+      "unit": "bays",
+      "value": 4.0
+    },
+    "19": {
+      "key": "transit.margin_10min_pax_h",
+      "unit": "pax/h",
+      "value": 24.0
+    },
+    "20": {
+      "key": "runoff.peak_b_l_s",
+      "unit": "L/s",
+      "value": 11.25
+    },
+    "21": {
+      "key": "water.route_length_m",
+      "unit": "m",
+      "value": 90.0
+    },
+    "22": {
+      "key": "green.canopy_union_m2",
+      "unit": "m2",
+      "value": 180.0
+    },
+    "23": {
+      "key": "noise.receiver_b_db",
+      "unit": "dB",
+      "value": 63.98
+    },
+    "24": {
+      "key": "lighting.energy_kwh_y",
+      "unit": "kWh/yr",
+      "value": 1200.0
+    },
+    "25": {
+      "key": "feas.residual_try",
+      "unit": "TRY",
+      "value": 19000000.0
+    },
+    "26": {
+      "key": "suit.site_a_score",
+      "unit": "points",
+      "value": 70.0
+    }
+  }
+}

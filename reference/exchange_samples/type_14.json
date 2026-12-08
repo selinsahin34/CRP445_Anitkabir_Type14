@@ -1,0 +1,13 @@
+{
+  "schema": "crp445.studio-exchange/2",
+  "producer_type": "14",
+  "scenario": "K1",
+  "quantities": [
+    {
+      "key": "square.event_overlap_m2",
+      "unit": "m2",
+      "value": 144.0,
+      "source": "CRP445 Type 14 teaching reference, not observed site data."
+    }
+  ]
+}

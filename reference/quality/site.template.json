@@ -1,0 +1,77 @@
+{
+  "schema": "crp445.site/3",
+  "type": "15",
+  "mode": "measured",
+  "site_id": "TODO",
+  "scope": "TODO",
+  "coordinates": {
+    "mode": "local_metric",
+    "units": "m",
+    "origin": "TODO",
+    "axes": "TODO",
+    "vertical_datum": "TODO",
+    "north_deg": null,
+    "source_crs": "TODO",
+    "horizontal_reference": "TODO",
+    "to_local_metres": "TODO",
+    "geographic_north_deg": null
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "kind": "survey",
+      "origin": "TODO",
+      "permission": "TODO",
+      "observed_on": "TODO",
+      "path": "docs/site/survey.json",
+      "sha256": "TODO"
+    }
+  ],
+  "calibration": [
+    {
+      "role": "anchor",
+      "source_id": "s1",
+      "segment": "TODO",
+      "known_m": null,
+      "model_m": null,
+      "max_error_m": null,
+      "tolerance_rationale": "TODO"
+    },
+    {
+      "role": "independent",
+      "source_id": "s1",
+      "segment": "TODO",
+      "known_m": null,
+      "model_m": null,
+      "max_error_m": null,
+      "tolerance_rationale": "TODO"
+    }
+  ],
+  "assumptions": [
+    {
+      "status": "unknown",
+      "release_critical": true,
+      "statement": "TODO"
+    }
+  ],
+  "rule_register": [
+    {
+      "id": "rule-01",
+      "site_id": "TODO",
+      "state": "unresolved",
+      "release_critical": true,
+      "parameter": "TODO",
+      "jurisdiction": "TODO",
+      "scope": "TODO",
+      "applicability": "TODO",
+      "source_id": "s1",
+      "source_title": "TODO",
+      "source_url": "TODO",
+      "clause": "TODO",
+      "edition_or_effective_on": null,
+      "reviewed_on": null,
+      "value": null,
+      "unit": "TODO"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "rate_basis": [
+    {"role":"sale","unit":"TRY/m2_sellable","currency":"TRY","amount_kurus":null,"kind":"market_indication","source_id":"TODO","as_of":null,"geography":"TODO","denominator":"Measured sellable area","basis":"TODO","vat":"TODO","allowances":"TODO"},
+    {"role":"core","unit":"TRY/m2_gross","currency":"TRY","amount_kurus":null,"kind":"project_quote","source_id":"TODO","as_of":null,"geography":"TODO","denominator":"Modelled geometric gross area","basis":"TODO","vat":"TODO","allowances":"TODO"},
+    {"role":"allowance","unit":"TRY","currency":"TRY","amount_kurus":null,"kind":"project_quote","source_id":"TODO","as_of":null,"geography":"TODO","denominator":"Whole scheme","basis":"TODO","vat":"TODO","allowances":"TODO"}
+  ]
+}

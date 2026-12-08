@@ -1,0 +1,32 @@
+# Phase plan
+
+Current phase: **P01**. Next prompt: [P01_context.md](../prompts/P01_context.md).
+P00 authorship commit: 0b79537d1ebbba26b19aeea4de36c9c3addaec65. P00 documents created from the pair's approved interview.
+
+The team designing a temporary exhibition for Anıtkabir Ceremonial Plaza compares a center and an edge placement of the same deck, preferring the one that occupies less of the walking band between two entrances.
+
+## Phase gates
+
+| Phase | Prompt | Result |
+| --- | --- | --- |
+| P01 | [prompts/P01_context.md](../prompts/P01_context.md) | NOT_RUN |
+| P02 | [prompts/P02_plan.md](../prompts/P02_plan.md) | NOT_RUN |
+| P03 | [prompts/P03_tests.md](../prompts/P03_tests.md) | NOT_RUN |
+| P04 | [prompts/P04_geometry.md](../prompts/P04_geometry.md) | NOT_RUN |
+| P05 | [prompts/P05_editor.md](../prompts/P05_editor.md) | NOT_RUN |
+| P06 | [prompts/P06_drawing.md](../prompts/P06_drawing.md) | NOT_RUN |
+| P07 | [prompts/P07_instruments.md](../prompts/P07_instruments.md) | NOT_RUN |
+| P08 | [prompts/P08_exchange.md](../prompts/P08_exchange.md) | NOT_RUN |
+| P09 | [prompts/P09_signature.md](../prompts/P09_signature.md) | NOT_RUN |
+| P10 | [prompts/P10_harden.md](../prompts/P10_harden.md) | NOT_RUN |
+| P11 | [prompts/P11_coldstart.md](../prompts/P11_coldstart.md) | NOT_RUN |
+| P12 | [prompts/P12_audit.md](../prompts/P12_audit.md) | NOT_RUN |
+| P13 | [prompts/P13_package.md](../prompts/P13_package.md) | NOT_RUN |
+
+At each gate record actual commands and evidence. Update the next prompt only after peer review. P09 may be explicitly SKIPPED.
+
+## Decisions to carry forward
+
+- Site and scope: ANK-ANITKABIR-TOREN, Anıtkabir Ceremonial Plaza, Ankara. Named contact authority: Anıtkabir Komutanlığı. Online access to published measurements; on-site measurements, special site access and measurement permission pending. Rim step, grade, crossfall, route width and headroom measurements pending.
+- Matched comparison: Existing: 129.00 x 84.25 m plaza without deck; A: deck near center; B: same deck at edge. Select Lion Road entrance and flagpole-side stairs, with a walking band between them. Hold deck dimensions and height, site boundary, entrances, band route and width, scale, frame and view fixed. Compare deck-band overlap in m²; Existing=0 m². Exact entrance pair and route width and alignment await site verification.
+- The full setup decisions are in [docs/BRIEF.md](../docs/BRIEF.md).
