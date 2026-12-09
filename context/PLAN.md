@@ -1,6 +1,6 @@
 # Phase plan
 
-Current phase: **P02**, with site preflight blocked and Type 14 live checks pending. Current prompt: [P02_plan.md](../prompts/P02_plan.md).
+Current phase: **P04**, started at the user's request while earlier open checks remain unresolved. Current prompt: [P04_geometry.md](../prompts/P04_geometry.md).
 P00 authorship commit: 0b79537d1ebbba26b19aeea4de36c9c3addaec65. P00 documents created from the pair's approved interview.
 
 The team designing a temporary exhibition for Anıtkabir Ceremonial Plaza compares a center and an edge placement of the same deck, preferring the one that occupies less of the walking band between two entrances.
@@ -9,10 +9,10 @@ The team designing a temporary exhibition for Anıtkabir Ceremonial Plaza compar
 
 | Phase | Prompt | Result |
 | --- | --- | --- |
-| P01 | [prompts/P01_context.md](../prompts/P01_context.md) | Starter checks observed; review pending |
-| P02 | [prompts/P02_plan.md](../prompts/P02_plan.md) | In progress; site preflight BLOCKED |
-| P03 | [prompts/P03_tests.md](../prompts/P03_tests.md) | NOT_RUN |
-| P04 | [prompts/P04_geometry.md](../prompts/P04_geometry.md) | NOT_RUN |
+| P01 | [prompts/P01_context.md](../prompts/P01_context.md) | Starter checks observed; Type 14 live test pending |
+| P02 | [prompts/P02_plan.md](../prompts/P02_plan.md) | In progress; site and independent hand checks pending |
+| P03 | [prompts/P03_tests.md](../prompts/P03_tests.md) | Contract tests run; implementation and fixture review pending |
+| P04 | [prompts/P04_geometry.md](../prompts/P04_geometry.md) | Partial geometry implemented; remaining checks pending |
 | P05 | [prompts/P05_editor.md](../prompts/P05_editor.md) | NOT_RUN |
 | P06 | [prompts/P06_drawing.md](../prompts/P06_drawing.md) | NOT_RUN |
 | P07 | [prompts/P07_instruments.md](../prompts/P07_instruments.md) | NOT_RUN |
@@ -29,7 +29,7 @@ At each gate record actual commands and evidence. Update the next prompt only af
 
 - The generic starter editor opened at http://127.0.0.1:7431/; `cargo fmt --check` passed and `cargo test --locked` passed 11 tests.
 - The A and B alternatives were edited separately, and the initial image was saved as [P01_first_render.png](../docs/evidence/P01_first_render.png). See [P01_smoke.md](../docs/evidence/P01_smoke.md) for the observed values and limitations.
-- Asude's review is pending. The project-specific Type 14 K1 live test is NOT_RUN; the generic starter does not yet implement the project's event-deck and walking-band geometry. P01 remains open pending review and its unrun checks.
+- Asude reports reviewing P01 on the same computer previously used by Selin. The project-specific Type 14 K1 live test is NOT_RUN; the generic starter does not yet implement the project's event-deck and walking-band geometry. P01 remains open for unrun checks.
 
 ## Decisions to carry forward
 
@@ -40,4 +40,15 @@ At each gate record actual commands and evidence. Update the next prompt only af
 ## P02 progress
 
 - A source dossier, conceptual Existing/A/B comparison and hand-check record are drafted. A QGIS screenshot and exploratory arithmetic are recorded in [P02_site.md](../docs/evidence/P02_site.md); this is not a verified surveyed base.
+- The students accept the officially published 129.00 × 84.25 m as the project dimensions; satellite-image corner selections remain approximate.
 - Site preflight remains BLOCKED at missing grid north; source rights, registered geometry, tolerances, access and site measurements remain unresolved. The Type 14 live test and independent AutoCAD boundary check remain NOT_RUN.
+
+## P03 progress
+
+- At P03, four Type 14 contract tests compiled and failed at the `NotImplemented` seam; the 11 generic starter tests passed. Details and the Windows executable lock workaround are in [P03_tests.md](../docs/evidence/P03_tests.md).
+- P03 fixture review remains pending. P04 results are recorded below.
+
+## P04 progress
+
+- The teaching geometry seam produces deck mesh and route overlap; site-boundary drafts and stable deck IDs are supported. Eleven starter and six Type 14 tests pass. See [P04_geometry.md](../docs/evidence/P04_geometry.md).
+- The updated local teaching UI responds on port 7434; schematic ground, band, trees, deck and section are supplied, but visual interaction was not verified. A verified section with two entrances and partner review remain pending. The previous running starter is unchanged.

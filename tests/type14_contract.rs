@@ -1,4 +1,6 @@
-use crp445_studio_starter::square::{Band, Deck, EditError, apply_deck};
+use crp445_studio_starter::square::{
+    Band, Deck, DeckState, EditError, Site, apply_deck, apply_on_site, deck_mesh,
+};
 
 fn k1() -> (Deck, Band) {
     (
@@ -109,4 +111,82 @@ fn height_edit_preserves_overlap_and_ground() {
         Err(EditError::InvalidInput)
     );
     assert_eq!(a.height_m, 0.45);
+}
+
+#[test]
+fn mesh_height_changes_faces_are_valid_and_degenerate_inputs_rejected() {
+    let (deck, _) = k1();
+    let low = deck_mesh(deck).unwrap();
+    let high = deck_mesh(Deck {
+        height_m: 0.45,
+        ..deck
+    })
+    .unwrap();
+    assert_ne!(low.vertices[4].z_m, high.vertices[4].z_m);
+    assert_eq!(low.vertices[0], high.vertices[0]);
+    assert!(
+        high.faces
+            .iter()
+            .flatten()
+            .all(|index| *index < high.vertices.len())
+    );
+    assert!(
+        high.vertices
+            .iter()
+            .all(|p| p.x_m.is_finite() && p.y_m.is_finite() && p.z_m.is_finite())
+    );
+    assert_eq!(
+        deck_mesh(Deck {
+            width_m: 0.0,
+            ..deck
+        }),
+        Err(EditError::InvalidInput)
+    );
+    assert_eq!(
+        deck_mesh(Deck {
+            height_m: f64::NAN,
+            ..deck
+        }),
+        Err(EditError::InvalidInput)
+    );
+}
+
+#[test]
+fn site_edge_is_valid_outside_is_draft_and_bad_input_is_atomic() {
+    let (deck, band) = k1();
+    let site = Site {
+        width_m: 72.0,
+        depth_m: 48.0,
+    };
+    let mut active = DeckState {
+        id: "event-a".into(),
+        deck,
+    };
+    let other = DeckState {
+        id: "event-b".into(),
+        deck,
+    };
+    let edge = Deck { x_m: 48.0, ..deck };
+    assert!(
+        !apply_on_site(&mut active, edge, band, site)
+            .unwrap()
+            .outside_site
+    );
+    let outside = Deck { x_m: 48.05, ..deck };
+    assert!(
+        apply_on_site(&mut active, outside, band, site)
+            .unwrap()
+            .outside_site
+    );
+    let invalid = Deck {
+        width_m: -1.0,
+        ..outside
+    };
+    assert_eq!(
+        apply_on_site(&mut active, invalid, band, site),
+        Err(EditError::InvalidInput)
+    );
+    assert_eq!(active.deck, outside);
+    assert_eq!(active.id, "event-a");
+    assert_eq!(other.deck, deck);
 }

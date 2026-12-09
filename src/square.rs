@@ -1,6 +1,23 @@
-//! Type 14 contract seam. Geometry implementation is intentionally deferred to P04.
+//! Type 14 axis-aligned teaching geometry in local metres.
 
-#[derive(Clone, Copy, Debug, PartialEq)]
+use serde::{Deserialize, Serialize};
+
+const TOLERANCE_M: f64 = 1e-9;
+
+#[derive(Clone, Copy, Debug, PartialEq, Serialize)]
+pub struct Point3 {
+    pub x_m: f64,
+    pub y_m: f64,
+    pub z_m: f64,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct DeckMesh {
+    pub vertices: [Point3; 8],
+    pub faces: [[usize; 4]; 6],
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Deserialize, Serialize)]
 pub struct Deck {
     pub x_m: f64,
     pub y_m: f64,
@@ -9,7 +26,7 @@ pub struct Deck {
     pub height_m: f64,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Copy, Debug, PartialEq, Deserialize, Serialize)]
 pub struct Band {
     pub x_m: f64,
     pub y_m: f64,
@@ -17,7 +34,7 @@ pub struct Band {
     pub depth_m: f64,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Copy, Debug, PartialEq, Serialize)]
 pub struct Measurement {
     pub footprint_m2: f64,
     pub overlap_m2: f64,
@@ -26,17 +43,143 @@ pub struct Measurement {
     pub conflict: bool,
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Deserialize)]
+pub struct Site {
+    pub width_m: f64,
+    pub depth_m: f64,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct DeckState {
+    pub id: String,
+    pub deck: Deck,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Serialize)]
+pub struct SiteReview {
+    pub measurement: Measurement,
+    pub outside_site: bool,
+}
+
+/// A valid out-of-bounds deck remains visible as a draft; invalid edits do not mutate it.
+pub fn apply_on_site(
+    active: &mut DeckState,
+    candidate: Deck,
+    band: Band,
+    site: Site,
+) -> Result<SiteReview, EditError> {
+    if active.id.trim().is_empty()
+        || !site.width_m.is_finite()
+        || !site.depth_m.is_finite()
+        || site.width_m <= TOLERANCE_M
+        || site.depth_m <= TOLERANCE_M
+    {
+        return Err(EditError::InvalidInput);
+    }
+    let mut validated = active.deck;
+    let measurement = apply_deck(&mut validated, candidate, band)?;
+    let outside_site = candidate.x_m < -TOLERANCE_M
+        || candidate.y_m < -TOLERANCE_M
+        || candidate.x_m + candidate.width_m > site.width_m + TOLERANCE_M
+        || candidate.y_m + candidate.depth_m > site.depth_m + TOLERANCE_M;
+    active.deck = validated;
+    Ok(SiteReview {
+        measurement,
+        outside_site,
+    })
+}
+
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum EditError {
     NotImplemented,
     InvalidInput,
 }
 
-/// Contract for a transactional edit; it currently refuses every input without mutation.
+/// Apply a valid edit atomically. This teaching model uses the local ground Z = 0 m.
 pub fn apply_deck(
-    _active: &mut Deck,
-    _candidate: Deck,
-    _band: Band,
+    active: &mut Deck,
+    candidate: Deck,
+    band: Band,
 ) -> Result<Measurement, EditError> {
-    Err(EditError::NotImplemented)
+    let mesh = deck_mesh(candidate)?;
+    if ![band.x_m, band.y_m, band.width_m, band.depth_m]
+        .iter()
+        .all(|v| v.is_finite())
+        || band.width_m <= TOLERANCE_M
+        || band.depth_m <= TOLERANCE_M
+        || !(band.x_m + band.width_m).is_finite()
+        || !(band.y_m + band.depth_m).is_finite()
+    {
+        return Err(EditError::InvalidInput);
+    }
+    let p = &mesh.vertices;
+    let overlap_x = (p[1].x_m.min(band.x_m + band.width_m) - p[0].x_m.max(band.x_m)).max(0.0);
+    let overlap_y = (p[2].y_m.min(band.y_m + band.depth_m) - p[0].y_m.max(band.y_m)).max(0.0);
+    let overlap_x = if overlap_x <= TOLERANCE_M {
+        0.0
+    } else {
+        overlap_x
+    };
+    let overlap_y = if overlap_y <= TOLERANCE_M {
+        0.0
+    } else {
+        overlap_y
+    };
+    let measurement = Measurement {
+        footprint_m2: (p[1].x_m - p[0].x_m) * (p[2].y_m - p[0].y_m),
+        overlap_m2: overlap_x * overlap_y,
+        threshold_m: p[4].z_m,
+        ground_m: p[0].z_m,
+        conflict: overlap_x > 0.0 && overlap_y > 0.0,
+    };
+    if !measurement.footprint_m2.is_finite() || !measurement.overlap_m2.is_finite() {
+        return Err(EditError::InvalidInput);
+    }
+    *active = candidate;
+    Ok(measurement)
+}
+
+/// Generate a closed rectangular deck mesh, rejecting degenerate or non-finite geometry.
+pub fn deck_mesh(deck: Deck) -> Result<DeckMesh, EditError> {
+    if ![
+        deck.x_m,
+        deck.y_m,
+        deck.width_m,
+        deck.depth_m,
+        deck.height_m,
+    ]
+    .iter()
+    .all(|v| v.is_finite())
+        || deck.width_m <= TOLERANCE_M
+        || deck.depth_m <= TOLERANCE_M
+        || deck.height_m <= TOLERANCE_M
+    {
+        return Err(EditError::InvalidInput);
+    }
+    let x1 = deck.x_m + deck.width_m;
+    let y1 = deck.y_m + deck.depth_m;
+    if !x1.is_finite() || !y1.is_finite() || x1 <= deck.x_m || y1 <= deck.y_m {
+        return Err(EditError::InvalidInput);
+    }
+    let p = |x_m, y_m, z_m| Point3 { x_m, y_m, z_m };
+    Ok(DeckMesh {
+        vertices: [
+            p(deck.x_m, deck.y_m, 0.0),
+            p(x1, deck.y_m, 0.0),
+            p(x1, y1, 0.0),
+            p(deck.x_m, y1, 0.0),
+            p(deck.x_m, deck.y_m, deck.height_m),
+            p(x1, deck.y_m, deck.height_m),
+            p(x1, y1, deck.height_m),
+            p(deck.x_m, y1, deck.height_m),
+        ],
+        faces: [
+            [0, 3, 2, 1],
+            [4, 5, 6, 7],
+            [0, 1, 5, 4],
+            [1, 2, 6, 5],
+            [2, 3, 7, 6],
+            [3, 0, 4, 7],
+        ],
+    })
 }

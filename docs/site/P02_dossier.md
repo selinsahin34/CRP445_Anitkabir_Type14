@@ -2,9 +2,15 @@
 
 **Question:** How does moving the same temporary exhibition deck from near the center to the edge change its overlap with the same proposed route between the selected entrances?
 
+**Student decision:** Use the officially published 129.00 × 84.25 m dimensions as the accepted classroom project dimensions. This acceptance does not establish surveyed corner coordinates, permission, or the suitability of the selected satellite-image boundary.
+
 ## Sources and access
 
 - [Anıtkabir Komutanlığı, Anıt Blok Hakkında](https://www.anitkabir.tsk.tr/02_insaasi/anit_blok_hakkinda.html), accessed 2026-12-09: the page publishes the plaza dimensions as 129 × 84.25 m and describes access from Aslanlı Yol and the flagpole-side stairs. It does not provide this project's registered drawing or its route measurements.
+- The same source describes the ceremonial plaza at the end of the Lions' Road as surrounded by subsidiary buildings and columns; it does not identify dimensioned corner endpoints. The points marked in the QGIS screenshot therefore remain an exploratory interpretation, not verified official endpoints.
+- [SAİT71, Plan of Anıtkabir](https://commons.wikimedia.org/wiki/File:Plan_of_An%C4%B1tkabir.svg), CC BY-SA 4.0: the source legend identifies 5 as Aslanlı Yol, 9 as Zafer Kulesi, 12 as the flagpole, and 13 as Misak-ı Millî Kulesi. This is a reference for identifying features, not a verified dimensioned control drawing.
+- [Ankara Metropolitan Municipality City Guide](https://s.ankara.bel.tr/files/2024/12/23/ccef1b275bd35bf0350af528ef58079e.pdf), PDF page 19, supplied as an additional aerial-photo reference. Visual comparison with QGIS and image reproduction rights remain pending; the guide's availability does not establish permission to reuse its imagery.
+- The points marked in the QGIS screenshots are **approximate corners selected from satellite imagery**. A dimensioned plan verifying which endpoints correspond to 129.00 × 84.25 m remains pending.
 - [Yandex Maps, Anıtkabir Tören Alanı](https://yandex.com.tr/maps/11503/ankara/geo/anitkabir_toren_alani/6391529351/), accessed 2026-12-09: approximate point 39.924989 N, 32.836864 E. This is not a surveyed control point.
 - Source reuse rights, a local permitted source extract with SHA-256, on-site measurement and special access/measurement permission: **pending**. The identified contact is Anıtkabir Komutanlığı; approval has not been claimed.
 

@@ -8,5 +8,6 @@
 - Site boundary, generic starter, PASS: with A width 22 m and site width 60 m, applying X 38.1 m produced `Mass 1 extends beyond the site. Draft only.` The footprint and GFA became `Not reported`, exports were disabled, and B still showed 880 m². Undo returned A to X 7 m and accepted geometry.
 - Invalid input, generic starter: setting A width to -1 m and applying produced the browser validation message `Değer 1 veya daha büyük olmalıdır.` The displayed previous 220 m² footprint remained; the field was then restored to 22 m. This does not verify the pair's separate platform rejection case or save/reopen behavior.
 - Rust/UI seam: `web/index.html` posts candidate project state to `/api/render`; `src/main.rs` handles that endpoint and `src/lib.rs` validates and reviews variants, computes assessments, and generates the SVG. PDF generation uses `pdf-writer` 0.14; bundled Source Sans 3 has an SIL OFL 1.1 license recorded in `assets/print/`.
-- Type 14 K1 live probe, partner review, and the pair-authored boundary and rejection cases: NOT_RUN. The running starter is the generic rectangle example; it is not the Anıtkabir implementation.
-- Site measurements, access permission and Asude's contribution remain pending. The P01 gate remains incomplete; consult Git history for the lockfile's commit status.
+- Asude reports reviewing P01 on the same computer used by Selin; no additional approval or review detail is claimed.
+- Type 14 K1 live probe and the pair-authored boundary and rejection cases: NOT_RUN. The running starter is the generic rectangle example; it is not the Anıtkabir implementation.
+- Site measurements and access permission remain pending. The P01 gate remains incomplete; consult Git history for the lockfile's commit status.

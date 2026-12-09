@@ -5,7 +5,9 @@ use axum::{
     response::{Html, IntoResponse, Response},
     routing::{get, post},
 };
-use crp445_studio_starter::{Project, Review, import_project, locale, print, review, scene3d};
+use crp445_studio_starter::{
+    Project, Review, import_project, locale, print, review, scene3d, square,
+};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
@@ -27,6 +29,36 @@ struct RenderReply {
     #[serde(flatten)]
     review: Review,
     volume_drawing: String,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct SquareRequest {
+    id: String,
+    previous: square::Deck,
+    candidate: square::Deck,
+    band: square::Band,
+    site: square::Site,
+}
+
+#[derive(Serialize)]
+struct SquareReply {
+    review: square::SiteReview,
+    mesh: square::DeckMesh,
+}
+
+async fn square_edit(Json(request): Json<SquareRequest>) -> Response {
+    let mut state = square::DeckState {
+        id: request.id,
+        deck: request.previous,
+    };
+    match square::apply_on_site(&mut state, request.candidate, request.band, request.site) {
+        Ok(review) => match square::deck_mesh(state.deck) {
+            Ok(mesh) => Json(SquareReply { review, mesh }).into_response(),
+            Err(_) => refused("Invalid deck geometry."),
+        },
+        Err(_) => refused("Invalid dimensions or coordinates; previous deck retained."),
+    }
 }
 
 fn refused(message: &'static str) -> Response {
@@ -99,6 +131,11 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             get(|| async { Html(include_str!("../web/index.html")) }),
         )
         .route("/api/example", get(|| async { Json(Project::default()) }))
+        .route(
+            "/type14",
+            get(|| async { Html(include_str!("type14.html")) }),
+        )
+        .route("/api/type14", post(square_edit))
         .route("/api/render", post(render))
         .route(
             "/api/feasibility",
