@@ -20,5 +20,6 @@
 | Date | Phase | Driver and navigator | Tool/model | Command, result and evidence | Kept, rejected or deferred | Commit |
 | --- | --- | --- | --- | --- | --- | --- |
 | Setup run | P00 | Selin Şahin and Asude Kçoban; Selin drives first. Asude contribution: pending input from Asude. | ChatGPT and Codex in VS Code. | docs/BRIEF.md and P00_scaffold.md | Source code and gates deferred to their phases | Authorship 0b79537d1ebbba26b19aeea4de36c9c3addaec65 |
+| 2026-12-09 | P01 | Selin drives; Asude contribution pending | ChatGPT and Codex in VS Code | `cargo fmt --check` PASS; `cargo test --locked` PASS (11 tests); `cargo run --locked` starts on localhost. A/B inspector edits and generic boundary checks observed. First render: docs/evidence/P01_first_render.png. Details: docs/evidence/P01_smoke.md. | Generic starter retained; project-specific K1 live probe and partner review pending | See Git history |
 
 Before a phase, adapt its draft against docs/BRIEF.md and commit the pair's changes. Append real run results. The example outputs in the course pack are reading aids.

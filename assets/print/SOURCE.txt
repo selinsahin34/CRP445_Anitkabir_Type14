@@ -1,0 +1,1 @@
+Adobe Source Sans 3, upstream commit 87b37a2daaed80fcb8e8ccb0085c4d72ddade12e. License: SIL OFL 1.1.

@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRP445 · Rust Studio Workspace</title>
+<style>
+:root{color-scheme:light;--ink:#1d2d2a;--sub:#50635b;--edge:#d8e1d9;--paper:#f2f4ef;--panel:#fffef9;--deep:#162b28;--accent:#386954;--pale:#e8f1e8;--alert:#873d30;--peach:#f7e9e0}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px "Segoe UI",system-ui,sans-serif}button,input{font:inherit;color:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.53}button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid #3d8369;outline-offset:3px}
+.bar{min-height:65px;background:var(--deep);color:#eff7ee;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 28px}.brand{display:flex;align-items:center;gap:10px;font-weight:730}.mark{border:1px solid #91c1ab;width:30px;height:30px;border-radius:7px;display:grid;place-items:center;color:#a9d3c1;font-size:20px}.bar button{background:#234039;border:1px solid #567367;color:#eff7ee;border-radius:6px;padding:7px 9px}
+.intro{padding:24px 28px 20px;display:flex;justify-content:space-between;gap:12px;align-items:end}.eyebrow{color:var(--accent);font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:780}.intro h1{font:normal 40px/1.05 Georgia,serif;margin:4px 0 8px;letter-spacing:-.04em}.intro p,.quiet{margin:0;color:var(--sub);line-height:1.4}.intro p{font-size:13px}.tag{background:#f7faf3;border:1px solid #d4dfd4;border-radius:20px;padding:6px 9px;color:#3a614e;font-size:10px;font-weight:730;white-space:nowrap}
+.workspace{padding:0 28px;display:grid;grid-template-columns:205px minmax(360px,1fr) 270px;gap:12px;align-items:stretch}.panel{background:var(--panel);border:1px solid var(--edge);border-radius:10px;min-width:0}.left,.right{padding:14px}.quiet{font-size:12px}h2{font-size:17px;margin:0 0 4px}h3{margin:0 0 7px;font-size:12px}.button-row{display:flex;flex-wrap:wrap;gap:5px}.block{margin-top:15px}.section{margin-top:15px;border-top:1px solid var(--edge);padding-top:11px}.pick,.control{border:1px solid var(--edge);background:#fffefb;padding:6px 8px;border-radius:6px;font-size:11px;font-weight:685}.pick{display:block;width:100%;text-align:left;margin-bottom:5px}.pick[aria-pressed=true]{background:var(--pale);border-color:#a5bcaa;color:#294c3c}.control.primary{background:var(--deep);color:#fff;border-color:var(--deep)}.fields{display:grid;grid-template-columns:1fr 1fr;gap:6px 7px;margin:10px 0 9px}.fields label{font-size:10px;color:var(--sub);min-width:0}.fields input{display:block;width:100%;border:1px solid #c9d8cb;border-radius:5px;padding:5px 6px;background:#fcfdfb;margin-top:3px;text-align:right;font-variant-numeric:tabular-nums}.drawing{display:flex;flex-direction:column;overflow:hidden}.drawing-top,.drawing-foot{padding:8px 11px;min-height:39px;display:flex;align-items:center;justify-content:space-between;gap:8px}.drawing-top{border-bottom:1px solid var(--edge)}.drawing-top strong{font-size:12px}.drawing-foot{border-top:1px solid var(--edge);font-size:10px;color:var(--sub);flex-wrap:wrap}#view{display:grid;place-items:center;min-height:360px;height:clamp(360px,44vw,520px);position:relative;background:#e7eee9;overflow:hidden;touch-action:pan-y}#plan{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none;pointer-events:none}.info{font-size:11px;min-height:34px;padding:7px 9px;background:var(--pale);border-radius:6px;color:#315c45;font-weight:670;margin:10px 0;line-height:1.4}.info.warn{background:var(--peach);color:var(--alert)}dl{margin:0}dl div{display:flex;gap:8px;justify-content:space-between;padding:5px 0;border-bottom:1px solid #ebefe8}dt{font-size:11px;color:var(--sub)}dd{margin:0;font-size:12px;font-weight:730;font-variant-numeric:tabular-nums}.compare{margin:11px 28px 15px;padding:9px 13px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}.compare h2{font-size:13px;margin:0}.chip{font-size:11px;border-radius:5px;background:var(--pale);padding:4px 7px;color:#315645}.chip.warn{color:var(--alert);background:var(--peach)}[hidden]{display:none!important}
+@media(max-width:1000px){.workspace{grid-template-columns:165px minmax(315px,1fr) 229px;gap:7px;padding:0 15px}.intro,.bar{padding-left:15px;padding-right:15px}.left,.right{padding:10px}.compare{margin-left:15px;margin-right:15px}}
+@media(max-width:775px){.workspace{grid-template-columns:1fr 1fr}.drawing{grid-column:1/-1;grid-row:1}#view{min-height:280px;height:55vw}.intro h1{font-size:32px}.intro{align-items:start}}
+@media(max-width:440px){.workspace{grid-template-columns:1fr}.intro{flex-direction:column}.drawing{grid-column:1}.bar{align-items:start;flex-wrap:wrap}.tag{white-space:normal}}
+</style>
+</head>
+<body>
+<header class="bar">
+ <div class="brand"><span class="mark" aria-hidden="true">⌗</span>CRP445 · Rust Studio Workspace</div>
+ <div class="button-row" aria-label="Project files"><button id="open" data-lock>Open JSON</button><button id="save" data-lock>Save JSON</button></div>
+ <input type="file" id="file" accept=".json,application/json" hidden>
+</header>
+<main>
+ <div class="intro"><div><div class="eyebrow">Reference editor / measured geometry</div><h1>Two schemes, one site</h1><p>Move and resize masses. Inspect a boundary or overlap before sharing a drawing.</p></div><span class="tag">Classroom model · metres</span></div>
+ <div class="workspace">
+  <aside class="panel left">
+   <h2>Alternatives</h2><p class="quiet">Same drawing frame for A and B.</p>
+   <div class="block" id="alternatives" aria-label="Select alternative"></div>
+   <div class="section"><h3>Masses</h3><div id="blocks"></div><div class="button-row"><button class="control" id="add" data-lock>Add mass</button><button class="control" id="remove" data-lock>Remove</button></div></div>
+   <div class="section"><h3>Teaching site</h3><div class="fields">
+    <label>Width (m)<input data-lock id="siteW" type="number" min="1" max="500" step="any"></label>
+    <label>Depth (m)<input data-lock id="siteD" type="number" min="1" max="500" step="any"></label>
+   </div><p class="quiet">Local coordinates: x right, y down.</p></div>
+  </aside>
+  <section class="panel drawing" aria-label="Design viewport">
+   <div class="drawing-top"><strong id="view-name">Plan · alternative A</strong><div class="button-row"><button class="control" id="undo" data-lock>Undo</button><button class="control" id="redo" data-lock>Redo</button></div></div>
+   <div class="button-row" aria-label="View controls"><button class="control" data-lock id="plan-mode" aria-pressed="true">Plan</button><button class="control" data-lock id="volume-mode" aria-pressed="false">3D</button><button class="control" data-lock id="orbit-left" aria-label="Orbit left">−30°</button><button class="control" data-lock id="orbit-right" aria-label="Orbit right">+30°</button></div>
+   <div id="view" tabindex="0" aria-label="Plan. Use arrow keys to nudge selected mass."><img id="plan" alt="Site and mass drawing" draggable="false"></div>
+   <div class="drawing-foot"><span id="view-hint">Drag a mass or nudge with arrow keys</span><span id="view-unit">1 m nudge · Shift 5 m</span></div>
+  </section>
+  <aside class="panel right">
+   <h2 id="selected">Mass inspector</h2><p class="quiet">Apply the typed values as one edit.</p>
+   <form id="properties">
+    <div class="fields">
+     <label>X (m)<input id="x" data-lock type="number" min="-500" max="500" step="any" required></label>
+     <label>Y (m)<input id="y" data-lock type="number" min="-500" max="500" step="any" required></label>
+     <label>Width (m)<input id="w" data-lock type="number" min="1" max="500" step="any" required></label>
+     <label>Depth (m)<input id="d" data-lock type="number" min="1" max="500" step="any" required></label>
+     <label>Floors<input id="floors" data-lock type="number" min="1" max="40" step="1" required></label>
+    </div>
+    <div class="button-row"><button data-lock id="apply" class="control primary" type="submit">Apply values</button></div>
+   </form>
+   <div class="info" id="status" role="status" aria-live="polite">Opening example…</div>
+   <dl id="metrics" aria-label="Rust measurements"></dl>
+   <form id="note-form" class="section"><label class="quiet">A3 study note <input id="study-note" data-lock maxlength="92"></label> <button class="control" data-lock type="submit">Apply note</button></form>
+   <div class="section"><button class="control primary" id="export" data-lock>Plan SVG</button> <button class="control" id="model" data-lock>3D model</button> <button class="control primary" id="pdf" data-lock>Export A3 PDF</button><p class="quiet">The PDF compares two accepted alternatives at the same camera and scale.</p></div>
+  </aside>
+ </div>
+ <section class="panel compare"><h2>Matched comparison</h2><div class="chip" id="cmp0"></div><div class="chip" id="cmp1"></div></section>
+ <details class="panel compare" id="feasibility">
+  <summary>Type 25 / TRY classroom sensitivity</summary>
+  <p class="quiet">Synthetic rates dated <time id="rate-date">2026-12-03</time>. The example uses independent teaching plates of 3.000 m² gross and 2.400 m² sellable.</p>
+  <form id="feasibility-form"><label>Sale price per sellable m² <input id="sale-rate" inputmode="decimal" maxlength="30" required></label> <button class="control" type="submit">Recalculate</button></form>
+  <p class="quiet">Use 30.000,00 or 30000. The comma marks decimals. Grouped input needs a decimal comma.</p>
+  <p id="feasibility-status" role="status" aria-live="polite"></p>
+  <dl id="feasibility-values"></dl>
+ </details>
+</main>
+<script>
+"use strict";
+const by=id=>document.getElementById(id);
+const past=[],future=[];
+const inputs={x:"x_m",y:"y_m",w:"width_m",d:"depth_m",floors:"floors"};
+const number=value=>value===null?"Not reported":new Intl.NumberFormat("tr-TR",{maximumFractionDigits:2}).format(value)+" m²";
+function paintFeasibility(result){
+ by("rate-date").textContent=result.as_of;
+ by("feasibility-values").replaceChildren(...[
+  ["Revenue",result.revenue],["Core cost",result.core_cost],["Allowance",result.allowance],
+  ["Simplified residual",result.residual],["Residual after losing 100 m² sellable",result.sensitivity_residual],
+  ["Break-even price per sellable m²",result.break_even_rate]
+ ].flatMap(([label,value])=>[elt("dt",label),elt("dd",value)]));
+}
+by("feasibility").addEventListener("toggle",async()=>{
+ const field=by("sale-rate");
+ if(!by("feasibility").open||field.value)return;
+ try{
+  const response=await fetch("/api/feasibility");
+  if(!response.ok)throw Error("Unable to open the classroom fixture.");
+  const values=await response.json();
+  field.value=values.sale_rate;paintFeasibility(values);
+ }catch(error){by("feasibility-status").textContent=error.message}
+});
+by("feasibility-form").onsubmit=async event=>{
+ event.preventDefault();
+ const form=by("feasibility-form");
+ const button=form.querySelector("button");
+ button.disabled=true;
+ try{
+  paintFeasibility(await request("/api/feasibility",{sale_rate:by("sale-rate").value}));
+  by("feasibility-status").textContent="Recalculated with the same gross area, core cost and allowance.";
+ }catch(error){by("feasibility-status").textContent=error.message}
+ finally{button.disabled=false}
+};
+let project, reviewed, active=0, selected=1, busy=false, blob, drag, mode="plan", azimuth=35;
+function say(message,warning=false){by("status").textContent=message;by("status").classList.toggle("warn",warning)}
+function current(){return project.variants[active]}
+function mass(){return current().blocks.find(block=>block.id===selected)}
+function remember(){
+  past.push(structuredClone(project));
+  if(past.length>50)past.shift();
+  future.length=0;
+}
+async function request(path,body){
+ const reply=await fetch(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+ if(!reply.ok)throw Error(await reply.text());
+ return reply.json();
+}
+function locks(){
+ for(const item of document.querySelectorAll("[data-lock]"))item.disabled=busy;
+ if(!project)return;
+ by("undo").disabled=busy||!past.length;by("redo").disabled=busy||!future.length;
+ by("add").disabled=busy||current().blocks.length>=8;
+ by("remove").disabled=busy||current().blocks.length<=1;
+ by("export").disabled=busy||!reviewed.assessments[active].valid;
+ by("model").disabled=by("export").disabled;
+ by("pdf").disabled=busy||reviewed.assessments.some(item=>!item.valid);
+}
+async function transact(candidate,index,kind="edit"){
+ if(busy)return false;
+ busy=true;locks();
+ try{
+  if(kind==="open")candidate=await request("/api/import",candidate);
+  const result=await request("/api/render",{project:candidate,alternative:index,azimuth});
+  if(kind==="edit")remember();
+  if(kind==="open"){past.length=0;future.length=0;}
+  if(kind==="undo"){future.push(structuredClone(project));past.pop();}
+  if(kind==="redo"){past.push(structuredClone(project));future.pop();}
+  project=candidate;active=index;reviewed=result;
+  by("study-note").value=project.study_note||"";
+  if(!mass())selected=current().blocks[0].id;
+  paint();return true;
+ }catch(error){say(error.message||"The previous project was kept.",true);return false}
+ finally{busy=false;locks()}
+}
+function elt(tag,value){const node=document.createElement(tag);node.textContent=value;return node}
+function pick(value,on,callback){
+ const b=elt("button",value);b.type="button";b.className="pick";b.dataset.lock="";
+ b.setAttribute("aria-pressed",String(on));b.onclick=callback;return b;
+}
+function setFields(){
+ by("siteW").value=project.site.width_m;by("siteD").value=project.site.depth_m;
+ for(const [field,key] of Object.entries(inputs))by(field).value=mass()[key];
+ by("selected").textContent="Mass "+selected+" inspector";
+}
+function updateBlockButtons(){
+ by("blocks").replaceChildren(...current().blocks.map(block=>pick("Mass "+block.id,selected===block.id,()=>{
+   selected=block.id;setFields();updateBlockButtons();locks();
+   by("blocks").querySelector("[aria-pressed=true]").focus();
+ })));
+}
+function paint(){
+ by("alternatives").replaceChildren(...project.variants.map((variant,index)=>pick("Alternative "+variant.id,active===index,
+    async()=>{await transact(project,index,"switch");by("alternatives").querySelector("[aria-pressed=true]").focus()})));
+ updateBlockButtons();
+ setFields();
+ const in3d=mode==="3D";
+ by("view-name").textContent=(in3d?"3D · ":"Plan · ")+"alternative "+current().id;
+ by("plan-mode").setAttribute("aria-pressed",String(!in3d));
+ by("volume-mode").setAttribute("aria-pressed",String(in3d));
+ by("view").setAttribute("aria-label",in3d?"Orthographic volume. Use the orbit buttons to turn the view.":"Plan. Use arrow keys to nudge selected mass.");
+ by("view-hint").textContent=in3d?"Edit floors in the inspector to change height":"Drag a mass or nudge with arrow keys";
+ by("view-unit").textContent=in3d?azimuth+"° azimuth · 3.1 m per storey":"1 m nudge · Shift 5 m";
+ if(blob)URL.revokeObjectURL(blob);
+ blob=URL.createObjectURL(new Blob([in3d?reviewed.volume_drawing:reviewed.drawing],{type:"image/svg+xml"}));
+ by("plan").src=blob;
+ const result=reviewed.assessments[active];
+ const issue=result.issues.map(item=>item.kind==="outside"?"Mass "+item.block+" extends beyond the site.":"Mass "+item.block+" overlaps mass "+item.other+".").join(" ");
+ say(result.valid?"Geometry accepted.":issue+" Draft only.",!result.valid);
+ by("metrics").replaceChildren(...[["Footprint",number(result.total_footprint_m2)],["Gross floor area",number(result.total_floor_area_m2)]].map(([label,value])=>{
+   const row=elt("div","");row.append(elt("dt",label),elt("dd",value));return row
+ }));
+ reviewed.assessments.forEach((assessment,i)=>{
+  const box=by("cmp"+i);
+  box.textContent=project.variants[i].id+" · "+(assessment.valid?number(assessment.total_floor_area_m2)+" GFA":"Draft · "+assessment.issues.length+" issue(s)");
+  box.classList.toggle("warn",!assessment.valid);
+ });
+}
+function numeric(field){
+ const input=by(field);
+ if(input.value===""||!input.checkValidity())throw Error("Check the number and permitted range.");
+ return Number(input.value);
+}
+function mutate(edit){
+ if(!project||busy)return Promise.resolve(false);
+ const draft=structuredClone(project);
+ try{edit(draft);return transact(draft,active)}catch(error){say(error.message,true);return Promise.resolve(false)}
+}
+by("properties").onsubmit=event=>{
+ event.preventDefault();
+ void mutate(draft=>{
+  const item=draft.variants[active].blocks.find(block=>block.id===selected);
+  for(const [name,key] of Object.entries(inputs))item[key]=numeric(name);
+ });
+};
+for(const id of ["siteW","siteD"])by(id).onchange=()=>mutate(draft=>{
+ draft.site.width_m=numeric("siteW");draft.site.depth_m=numeric("siteD")
+});
+by("note-form").onsubmit=event=>{
+ event.preventDefault();
+ void mutate(draft=>{draft.study_note=by("study-note").value.trim()});
+};
+by("add").onclick=()=>mutate(draft=>{
+ const list=draft.variants[active].blocks;
+ const id=Array.from({length:255},(_,i)=>i+1).find(value=>!list.some(block=>block.id===value));
+ list.push({id,x_m:3,y_m:Math.max(1,draft.site.depth_m-10),width_m:8,depth_m:7,floors:1});
+});
+by("remove").onclick=()=>mutate(draft=>{
+ draft.variants[active].blocks=draft.variants[active].blocks.filter(block=>block.id!==selected)
+});
+by("undo").onclick=()=>{if(past.length)void transact(past[past.length-1],active,"undo")};
+by("redo").onclick=()=>{if(future.length)void transact(future[future.length-1],active,"redo")};
+function download(name,contents,type){
+ const url=URL.createObjectURL(new Blob([contents],{type}));
+ const a=document.createElement("a");a.href=url;a.download=name;a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),800);
+}
+by("save").onclick=()=>{if(project)download("studio-project.json",JSON.stringify(project,null,2),"application/json")};
+by("export").onclick=()=>{if(reviewed?.assessments[active].valid)download("alternative-"+current().id+".svg",reviewed.drawing,"image/svg+xml")};
+function changeView(next,orbit=0){
+ if(!project||busy)return;
+ mode=next;azimuth=(azimuth+orbit+360)%360;
+ void transact(project,active,"switch");
+}
+by("plan-mode").onclick=()=>changeView("plan");
+by("volume-mode").onclick=()=>changeView("3D");
+by("orbit-left").onclick=()=>changeView("3D",-30);
+by("orbit-right").onclick=()=>changeView("3D",30);
+by("model").onclick=async()=>{
+ if(busy||!reviewed.assessments[active].valid)return;
+ busy=true;locks();
+ try {
+  const model=await request("/api/model",{project,alternative:active,azimuth});
+  download("model_3d.json",JSON.stringify(model,null,2),"application/json");
+ } catch(error){say(error.message,true)}
+ finally{busy=false;locks()}
+};
+by("pdf").onclick=async()=>{
+ if(busy||reviewed.assessments.some(item=>!item.valid))return;
+ busy=true;locks();
+ try {
+  const reply=await fetch("/api/print",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({project,alternative:active,azimuth})});
+  if(!reply.ok)throw Error(await reply.text());
+  download("drawing.pdf",await reply.blob(),"application/pdf");
+ } catch(error){say(error.message,true)}
+ finally{busy=false;locks()}
+};
+by("open").onclick=()=>by("file").click();
+by("file").onchange=async()=>{
+ const file=by("file").files[0];
+ try{
+  if(file&&file.size>48*1024)throw Error("Import refused. Project exceeds 48 KiB.");
+  if(file)await transact(JSON.parse(await file.text()),0,"open");
+ }catch(error){say("Import refused. "+error.message,true)}
+ finally{by("file").value=""}
+};
+const plan=by("view");
+function coord(event,box){
+ const bounds=by("plan").getBoundingClientRect(),[x,y,w,h]=box;
+ const scale=Math.min(bounds.width/w,bounds.height/h);
+ return [x+(event.clientX-bounds.left-(bounds.width-w*scale)/2)/scale,
+         y+(event.clientY-bounds.top-(bounds.height-h*scale)/2)/scale];
+}
+function nudge(dx,dy){return mutate(draft=>{
+ const b=draft.variants[active].blocks.find(item=>item.id===selected);
+ b.x_m=Math.round((b.x_m+dx)*10)/10;b.y_m=Math.round((b.y_m+dy)*10)/10;
+})}
+plan.addEventListener("keydown",event=>{
+ const vector={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[event.key];
+ if(!vector||busy||!project||mode!=="plan")return;
+ event.preventDefault();const scale=event.shiftKey?5:1;void nudge(vector[0]*scale,vector[1]*scale);
+});
+plan.addEventListener("pointerdown",event=>{
+ if(!reviewed||busy||mode!=="plan"||event.button!==0||event.pointerType!=="mouse")return;
+ const [x,y]=coord(event,reviewed.view_box);
+ const found=[...current().blocks].reverse().find(b=>x>=b.x_m&&x<=b.x_m+b.width_m&&y>=b.y_m&&y<=b.y_m+b.depth_m);
+ if(!found)return;
+ selected=found.id;setFields();updateBlockButtons();locks();plan.focus();
+ drag={id:event.pointerId,x,y,box:reviewed.view_box};
+ plan.setPointerCapture(event.pointerId);
+});
+plan.addEventListener("pointerup",event=>{
+ if(!drag||drag.id!==event.pointerId)return;
+ const action=drag;drag=null;
+ const [x,y]=coord(event,action.box);
+ if(Math.hypot(x-action.x,y-action.y)>.15)void nudge(x-action.x,y-action.y);
+});
+plan.addEventListener("pointercancel",()=>{drag=null});
+fetch("/api/example").then(response=>{
+ if(!response.ok)throw Error("Could not open the classroom example.");
+ return response.json();
+}).then(example=>transact(example,0,"start")).catch(error=>say(error.message,true));
+</script>
+</body>
+</html>

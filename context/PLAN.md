@@ -9,7 +9,7 @@ The team designing a temporary exhibition for Anıtkabir Ceremonial Plaza compar
 
 | Phase | Prompt | Result |
 | --- | --- | --- |
-| P01 | [prompts/P01_context.md](../prompts/P01_context.md) | NOT_RUN |
+| P01 | [prompts/P01_context.md](../prompts/P01_context.md) | Starter checks observed; review pending |
 | P02 | [prompts/P02_plan.md](../prompts/P02_plan.md) | NOT_RUN |
 | P03 | [prompts/P03_tests.md](../prompts/P03_tests.md) | NOT_RUN |
 | P04 | [prompts/P04_geometry.md](../prompts/P04_geometry.md) | NOT_RUN |
@@ -24,6 +24,12 @@ The team designing a temporary exhibition for Anıtkabir Ceremonial Plaza compar
 | P13 | [prompts/P13_package.md](../prompts/P13_package.md) | NOT_RUN |
 
 At each gate record actual commands and evidence. Update the next prompt only after peer review. P09 may be explicitly SKIPPED.
+
+## P01 observed results and open checks
+
+- The generic starter editor opened at http://127.0.0.1:7431/; `cargo fmt --check` passed and `cargo test --locked` passed 11 tests.
+- The A and B alternatives were edited separately, and the initial image was saved as [P01_first_render.png](../docs/evidence/P01_first_render.png). See [P01_smoke.md](../docs/evidence/P01_smoke.md) for the observed values and limitations.
+- Asude's review is pending. The project-specific Type 14 K1 live test is NOT_RUN; the generic starter does not yet implement the project's event-deck and walking-band geometry. P01 remains open pending review and its unrun checks.
 
 ## Decisions to carry forward
 

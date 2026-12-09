@@ -1,0 +1,9 @@
+{
+  "id": "TRY_K1_2026_12_03",
+  "as_of": "2026-12-03",
+  "gross_m2": 3000,
+  "sellable_m2": 2400,
+  "sale_kurus_per_sellable_m2": 3000000,
+  "core_kurus_per_gross_m2": 1500000,
+  "allowance_kurus": 800000000
+}
