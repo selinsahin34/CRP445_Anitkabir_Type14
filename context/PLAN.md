@@ -13,7 +13,7 @@ The team designing a temporary exhibition for Anıtkabir Ceremonial Plaza compar
 | P02 | [prompts/P02_plan.md](../prompts/P02_plan.md) | In progress; site and independent hand checks pending |
 | P03 | [prompts/P03_tests.md](../prompts/P03_tests.md) | Contract tests run; implementation and fixture review pending |
 | P04 | [prompts/P04_geometry.md](../prompts/P04_geometry.md) | Partial geometry implemented; remaining checks pending |
-| P05 | [prompts/P05_editor.md](../prompts/P05_editor.md) | In progress; browser and partner checks NOT_RUN |
+| P05 | [prompts/P05_editor.md](../prompts/P05_editor.md) | Browser checks passed; pair reports review complete |
 | P06 | [prompts/P06_drawing.md](../prompts/P06_drawing.md) | NOT_RUN |
 | P07 | [prompts/P07_instruments.md](../prompts/P07_instruments.md) | NOT_RUN |
 | P08 | [prompts/P08_exchange.md](../prompts/P08_exchange.md) | NOT_RUN |
@@ -55,4 +55,4 @@ At each gate record actual commands and evidence. Update the next prompt only af
 
 ## P05 progress
 
-- Teaching editor adds route controls, selection IDs, intersection hatching, cancel and one-step undo. The Rust API supplies the intersection rectangle. Automated tests and HTTP checks passed; browser interaction and partner review remain NOT_RUN. See [P05_editor.md](../docs/evidence/P05_editor.md).
+- Teaching editor adds route controls, selection IDs, intersection hatching, cancel and one-step undo. The Rust API supplies the intersection rectangle. Automated tests, HTTP checks and recorded browser checks passed. The pair reports completing its review. The release site preflight remains BLOCKED. See [P05_editor.md](../docs/evidence/P05_editor.md).

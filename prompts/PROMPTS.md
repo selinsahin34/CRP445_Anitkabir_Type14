@@ -7,7 +7,7 @@
 | P02 | [prompts/P02_plan.md](P02_plan.md) | In progress; site preflight BLOCKED |
 | P03 | [prompts/P03_tests.md](P03_tests.md) | Contract tests run; implementation and review pending |
 | P04 | [prompts/P04_geometry.md](P04_geometry.md) | Partial geometry implemented; remaining checks pending |
-| P05 | [prompts/P05_editor.md](P05_editor.md) | In progress; browser checks NOT_RUN |
+| P05 | [prompts/P05_editor.md](P05_editor.md) | Browser checks passed; pair reports review complete |
 | P06 | [prompts/P06_drawing.md](P06_drawing.md) | NOT_RUN |
 | P07 | [prompts/P07_instruments.md](P07_instruments.md) | NOT_RUN |
 | P08 | [prompts/P08_exchange.md](P08_exchange.md) | NOT_RUN |
@@ -28,3 +28,13 @@
 Before a phase, adapt its draft against docs/BRIEF.md and commit the pair's changes. Append real run results. The example outputs in the course pack are reading aids.
 
 | 2026-12-09 | P05 | Assistant implements; partner review pending | Codex | cargo fmt --check and cargo test --locked PASS; HTTP K1 PASS; browser checks NOT_RUN. See docs/evidence/P05_editor.md. | Teaching edit retained; site and live UI verification pending | Uncommitted |
+
+| 2026-12-09 | P05 | Codex live verification | Codex | `/type14` A / `event-a`: Y 19 → 27 m, overlap 144 → 0 m², undo restores 144 m² and plan hatch. [Evidence](../docs/evidence/P05_editor.md) | Remaining browser scenarios and partner review NOT_RUN | Working tree |
+
+| 2026-12-09 | P05 | Codex browser verification | Codex | /type14: desktop and narrow browser checks observed for invalid width and recovery, A/B IDs, height and section, keyboard move and undo, and out-of-site draft. [Evidence](../docs/evidence/P05_editor.md) | Partner review NOT_RUN. Site preflight BLOCKED. | Working tree |
+
+| 2026-12-09 | P05 | Selin Şahin and Asude Kçoban | Pair review reported in chat | The pair reports reviewing P05. [Evidence](../docs/evidence/P05_editor.md) | Site preflight BLOCKED. P06 NOT_RUN. | Working tree |
+
+| 2026-12-09 | P05 | Codex closure review | Codex | cargo fmt --check, cargo test --locked (17 tests), git diff --check PASS. [Evidence](../docs/evidence/P05_editor.md) | Independent AutoCAD check and agreed rejection through save/reopen NOT_RUN. | No new commit |
+
+| 2026-12-09 | P05 | Codex browser verification | Codex | A / event-a 8 m edge: contact and gap = 0.00 m², 0.05 m penetration = 0.40 m², width -1 m rejected and prior geometry retained. [Evidence](../docs/evidence/P05_editor.md) | AutoCAD and save/reopen NOT_RUN. | Working tree |
