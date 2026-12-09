@@ -12,3 +12,5 @@
 - NOT_RUN / not yet implemented: full walking-band/ground/tree 3D scene, verified measured section with both entrances, visual live edit and partner fixture review. Real-site inputs remain pending; P04 is not a complete release gate.
 - The original generic editor remains on port 7431. The latest teaching server runs separately at http://127.0.0.1:7433/type14; port 7432 is the older version.
 - Later follow-up: the 3D teaching view adds schematic ground, walking band and two example trees. These tree positions are not site observations. `cargo test --locked` using `target/p04-final`: 11 generic and 6 Type 14 tests passed; `/type14` on port 7434 returned HTTP 200. Visual rendering and interaction are still NOT_RUN; the section remains schematic and the two real entrances remain pending.
+
+- Latest follow-up: the teaching section is drawn along Y=24 m with two illustrative endpoints; the deck appears only when it intersects the cut. Real entrance positions remain unverified. JavaScript syntax: node --check PASS. cargo fmt --check PASS; cargo test --locked with target/p04-section PASS (11 starter and 6 Type 14 tests). Browser rendering and interaction: NOT_RUN.

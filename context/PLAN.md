@@ -41,7 +41,7 @@ At each gate record actual commands and evidence. Update the next prompt only af
 
 - A source dossier, conceptual Existing/A/B comparison and hand-check record are drafted. A QGIS screenshot and exploratory arithmetic are recorded in [P02_site.md](../docs/evidence/P02_site.md); this is not a verified surveyed base.
 - The students accept the officially published 129.00 × 84.25 m as the project dimensions; satellite-image corner selections remain approximate.
-- Site preflight remains BLOCKED at missing grid north; source rights, registered geometry, tolerances, access and site measurements remain unresolved. The Type 14 live test and independent AutoCAD boundary check remain NOT_RUN.
+- Site preflight remains BLOCKED on unresolved release-critical site assumptions; the approximate teaching model is not a surveyed base. Source rights, registered geometry, access and site measurements remain unresolved. The Type 14 live test and independent AutoCAD boundary check remain NOT_RUN.
 
 ## P03 progress
 
@@ -51,4 +51,4 @@ At each gate record actual commands and evidence. Update the next prompt only af
 ## P04 progress
 
 - The teaching geometry seam produces deck mesh and route overlap; site-boundary drafts and stable deck IDs are supported. Eleven starter and six Type 14 tests pass. See [P04_geometry.md](../docs/evidence/P04_geometry.md).
-- The updated local teaching UI responds on port 7434; schematic ground, band, trees, deck and section are supplied, but visual interaction was not verified. A verified section with two entrances and partner review remain pending. The previous running starter is unchanged.
+- The updated local teaching UI responds on port 7434; schematic ground, band, trees, deck and a section with two illustrative endpoints are supplied, but visual interaction was not verified. A verified section with two entrances and partner review remain pending. The previous running starter is unchanged.
