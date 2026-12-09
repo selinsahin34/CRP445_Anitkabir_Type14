@@ -45,6 +45,9 @@ struct SquareRequest {
 struct SquareReply {
     review: square::SiteReview,
     mesh: square::DeckMesh,
+    section: square::DrawingSection,
+    trees: [[f64; 2]; 2],
+    seats: [square::Band; 2],
 }
 
 async fn square_edit(Json(request): Json<SquareRequest>) -> Response {
@@ -54,7 +57,30 @@ async fn square_edit(Json(request): Json<SquareRequest>) -> Response {
     };
     match square::apply_on_site(&mut state, request.candidate, request.band, request.site) {
         Ok(review) => match square::deck_mesh(state.deck) {
-            Ok(mesh) => Json(SquareReply { review, mesh }).into_response(),
+            Ok(mesh) => {
+                let section = square::drawing_section(&mesh, request.band);
+                Json(SquareReply {
+                    review,
+                    mesh,
+                    section,
+                    trees: [[8.0, 7.0], [60.0, 39.0]],
+                    seats: [
+                        square::Band {
+                            x_m: 10.0,
+                            y_m: 15.0,
+                            width_m: 4.0,
+                            depth_m: 1.0,
+                        },
+                        square::Band {
+                            x_m: 55.0,
+                            y_m: 33.0,
+                            width_m: 4.0,
+                            depth_m: 1.0,
+                        },
+                    ],
+                })
+                .into_response()
+            }
             Err(_) => refused("Invalid deck geometry."),
         },
         Err(_) => refused("Invalid dimensions or coordinates; previous deck retained."),

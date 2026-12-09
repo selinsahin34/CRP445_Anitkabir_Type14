@@ -1,22 +1,240 @@
 <!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Type 14 — ders örneği</title>
-<style>body{font:16px system-ui;margin:2rem auto;max-width:1000px;padding:0 1rem;color:#173b35;background:#f3f6f2}fieldset{border:1px solid #9cb8a6;border-radius:8px}label{display:inline-grid;margin:.4rem;gap:.3rem}input{width:7rem;padding:.4rem}button{padding:.6rem;margin:.3rem}svg{width:100%;max-height:430px;background:#fff;border:1px solid #9cb8a6}#status{padding:.8rem;background:#e6efe9}small{color:#52635b}</style></head>
+<style>body{font:16px system-ui;margin:2rem auto;max-width:1000px;padding:0 1rem;color:#173b35;background:#f3f6f2}fieldset{border:1px solid #9cb8a6;border-radius:8px}label{display:inline-grid;margin:.4rem;gap:.3rem}input{width:7rem;padding:.4rem}button{padding:.6rem;margin:.3rem}svg{width:100%;max-height:430px;background:#fff;border:1px solid #9cb8a6}#status{padding:.8rem;background:#e6efe9}small{color:#52635b}.comparison {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1rem}
+.comparison figure {margin:0}
+.comparison svg {aspect-ratio:1;max-height:none}
+.orbit-preview {margin-block:1.5rem}
+@page {size:A3 landscape;margin:12mm}
+@media print {
+  body {margin:0;max-width:none;padding:0;background:#fff;print-color-adjust:exact}
+  form,button,#which,.orbit-preview {display:none}
+  h1,h2 {margin:.3rem 0}
+  .comparison {grid-template-columns:1fr 1fr}
+  .comparison svg {display:block;width:auto;height:140mm;margin:auto}
+  #comparison {break-before:page}
+  #plan {height:120mm}
+  #section {height:60mm}
+  svg,figure {break-inside:avoid}
+}
+</style></head>
 <body><h1>Type 14 — ders örneği</h1><p>72 × 48 m K1 örneği; bu görünüm Anıtkabir saha ölçümü değildir.</p>
 <button id="a" type="button">Alternatif A</button><button id="b" type="button">Alternatif B</button><strong id="which"></strong>
 <form id="form"><fieldset><legend>Platform</legend>
 <label>X (m)<input id="x_m" type="number" step="any" required></label><label>Y (m)<input id="y_m" type="number" step="any" required></label><label>Genişlik (m)<input id="width_m" type="number" step="any" min="0.001" required></label><label>Derinlik (m)<input id="depth_m" type="number" step="any" min="0.001" required></label><label>Yükseklik (m)<input id="height_m" type="number" step="any" min="0.001" required></label><label>Yaya şeridi başlangıcı Y (m)<input id="route_y" type="number" step="any" required></label><label>Şerit genişliği (m)<input id="route_depth" type="number" step="any" min="0.001" required></label><button id="apply" type="submit">Uygula</button><button id="cancel" type="button">Değişiklikleri iptal et</button><button id="undo" type="button">Son uygulamayı geri al</button></fieldset></form>
-<p id="status" role="status">Yükleniyor…</p><svg viewBox="-2 -2 76 52" role="img" aria-label="Ders örneği: meydan, yürüyüş şeridi ve platform"><defs><pattern id="hatch" width="1" height="1" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line y2="1" stroke="#b92020" stroke-width=".3"/></pattern></defs><rect x="0" y="0" width="72" height="48" fill="#e8eee7" stroke="#36564b" stroke-width=".3"/><rect id="route" x="0" y="21" width="72" height="6" fill="#aacbdc"/><rect id="deck" fill="#386954" stroke="#14392e" stroke-width=".3"/><rect id="overlap" fill="url(#hatch)"/></svg>
-<p><small>Mavi: yürüyüş şeridi. Yeşil: platform. Konum ve alan hesapları Rust tarafından değerlendirilir; alan dışına taşma taslak olarak işaretlenir.</small></p>
-<h2>Ders örneği — 3B görünüm</h2><p><small>Platform Rust ağ geometrisinden çizilir; zemin, şerit ve ağaçlar şematik ders verileridir. Yükseklik okunabilirlik için 10 kat abartılmıştır.</small></p><svg id="volume" viewBox="-55 -35 190 115" role="img" aria-label="Şematik zemin, yürüyüş şeridi, ağaçlar ve platform"></svg>
-<h2>Platform girişi — şematik kesit</h2><p><small>Kesit, ders örneğinde Y=24 m doğrusu boyunca alınır. İki uç temsili girişlerdir; gerçek giriş konumları doğrulanmamıştır. Düşey ölçek okunabilirlik için abartılmıştır.</small></p><svg id="section" viewBox="0 0 100 30" role="img" aria-label="Platform giriş kotu kesiti"></svg>
+<p id="status" role="status">Yükleniyor…</p>
+<h2>Dolaşım planı</h2>
+<p><small>Mavi: yaya şeridi. Yeşil: platform. Kahverengi: oturma. Daire: ağaç. Tarama: çakışma. A–A′: şerit orta çizgisi. +X sağa, +Y aşağı. Coğrafi kuzey doğrulanmadı.</small></p>
+<svg id="plan" viewBox="-6 -6 85 64" role="img" aria-label="Ölçülü dolaşım planı"></svg>
+<section class="orbit-preview"><h2>Ders örneği — Ortografik 3B görünüm</h2>
+<div aria-label="Kamera ayarları">
+<button id="orbit-left" type="button">Sola döndür</button><button id="orbit-right" type="button">Sağa döndür</button>
+<button id="orbit-up" type="button">Eğimi artır</button><button id="orbit-down" type="button">Eğimi azalt</button>
+</div>
+<p><small>A ve B aynı kamera ve ölçeği paylaşır. Oturma, ağaç ve giriş konumları temsili ders verileridir.</small></p>
+<svg id="volume" viewBox="-50 -50 100 100" role="img" aria-label="Döndürülebilir ortografik meydan görünümü"></svg>
+</section>
+
+<h2>Platform girişi — Ölçülü A–A′ kesiti</h2>
+<svg id="section" viewBox="0 0 88 37" role="img" aria-label="Platform giriş kotu ve zemin referansı"></svg>
+<section id="comparison"><h2>Ortografik A/B karşılaştırması</h2>
+<p id="comparison-status" role="status"></p>
+<div class="comparison">
+<figure><figcaption>Alternatif A</figcaption><svg id="compare-a" viewBox="-50 -50 100 100" role="img" aria-label="Alternatif A ortografik görünümü"></svg></figure>
+<figure><figcaption>Alternatif B</figcaption><svg id="compare-b" viewBox="-50 -50 100 100" role="img" aria-label="Alternatif B ortografik görünümü"></svg></figure>
+</div>
+</section>
 <script>
 const initial={x_m:0,y_m:19,width_m:24,depth_m:10,height_m:.15}, states=[{...initial},{...initial,x_m:40}], bands=[{x_m:0,y_m:21,width_m:72,depth_m:6},{x_m:0,y_m:21,width_m:72,depth_m:6}], history=[null,null],site={width_m:72,depth_m:48}; let active=0,busy=false;
 const el=id=>document.getElementById(id), fields=['x_m','y_m','width_m','depth_m','height_m'];
-function draw(d){for(const [key,attr] of [['x_m','x'],['y_m','y'],['width_m','width'],['depth_m','height']])el('deck').setAttribute(attr,d[key]);fields.forEach(k=>el(k).value=d[k]);el('route_y').value=bands[active].y_m;el('route_depth').value=bands[active].depth_m;el('which').textContent='Seçili: '+(active?'B · event-b':'A · event-a')}
-function drawDepth(mesh,measurement){const v=mesh.vertices, project=p=>[(p.x_m-p.y_m)*.8,(p.x_m+p.y_m)*.35-p.z_m*10],polygon=indices=>indices.map(i=>project(v[i]).join(',')).join(' '), ground=(x,y)=>project({x_m:x,y_m:y,z_m:0}),points=coords=>coords.map(p=>ground(...p).join(',')).join(' ');let scene='<polygon points="'+points([[0,0],[72,0],[72,48],[0,48]])+'" fill="#e8eee7" stroke="#36564b" stroke-width=".3"/><polygon points="'+points([[0,bands[active].y_m],[72,bands[active].y_m],[72,bands[active].y_m+bands[active].depth_m],[0,bands[active].y_m+bands[active].depth_m]])+'" fill="#aacbdc"/>';for(const [x,y] of [[8,7],[60,39]]){const [tx,ty]=ground(x,y);scene+='<line x1="'+tx+'" y1="'+ty+'" x2="'+tx+'" y2="'+(ty-5)+'" stroke="#6e5543" stroke-width=".7"/><circle cx="'+tx+'" cy="'+(ty-6)+'" r="2.5" fill="#658b60"/>'}el('volume').innerHTML=scene+'<polygon points="'+polygon([0,1,5,4])+'" fill="#274d3d"/><polygon points="'+polygon([1,2,6,5])+'" fill="#213e35"/><polygon points="'+polygon([4,5,6,7])+'" fill="#5b9372"/>';const h=measurement.threshold_m, left=5+v[0].x_m*90/72, width=(v[1].x_m-v[0].x_m)*90/72, inCut=v[0].y_m<=24&&v[2].y_m>=24;el('section').innerHTML='<line x1="5" y1="22" x2="95" y2="22" stroke="#173b35" stroke-width=".5"/><text x="5" y="28" font-size="3">Giriş 1 · 0 m</text><text x="77" y="28" font-size="3">Giriş 2 · 72 m</text>'+(inCut?'<rect x="'+left+'" y="'+(22-h*10)+'" width="'+width+'" height="'+(h*10)+'" fill="#5b9372"/><text x="'+left+'" y="'+(20-h*10)+'" font-size="3">+'+h.toFixed(2)+' m</text>':'<text x="28" y="15" font-size="3">Platform kesit dışında</text>')}
-async function evaluate(candidate,band=bands[active],save=false){if(busy)return;busy=true;el('apply').disabled=true;el('a').disabled=el('b').disabled=true;const index=active;try{const res=await fetch('/api/type14',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:index?'event-b':'event-a',previous:states[index],candidate,band,site})});if(!res.ok)throw Error(await res.text());const data=await res.json(),review=data.review;if(save)history[index]={deck:states[index],band:bands[index]};states[index]=candidate;bands[index]=band;draw(candidate);for(const [key,attr] of [['y_m','y'],['depth_m','height']])el('route').setAttribute(attr,band[key]);const intersection=review.measurement.intersection;for(const [key,attr] of [['x_m','x'],['y_m','y'],['width_m','width'],['depth_m','height']])el('overlap').setAttribute(attr,intersection?intersection[key]:0);drawDepth(data.mesh,review.measurement);el('status').textContent=(review.outside_site?'Saha dışında — taslak. ':'')+'Platform: '+review.measurement.footprint_m2.toFixed(2)+' m² · Çakışma: '+review.measurement.overlap_m2.toFixed(2)+' m² · '+(review.measurement.conflict?'Çakışma var':'Çakışma yok')+' · Giriş kotu: +'+review.measurement.threshold_m.toFixed(2)+' m';}catch(e){draw(states[index]);el('status').textContent='Girdi reddedildi; önceki platform korundu. '+e.message}finally{busy=false;el('apply').disabled=false;el('a').disabled=el('b').disabled=false}}
+function draw(d){fields.forEach(k=>el(k).value=d[k]);el('route_y').value=bands[active].y_m;el('route_depth').value=bands[active].depth_m;el('which').textContent='Seçili: '+(active?'B · event-b':'A · event-a')}
+
+
+const orbit = { azimuth: -35, elevation: 35 };
+let drawing;
+
+const label = (x, y, value, size = 2.4) =>
+    `<text x="${x}" y="${y}" font-size="${size}" fill="#173b35">${value}</text>`;
+const line = (x, y, endX, endY, style = '') =>
+    `<line x1="${x}" y1="${y}" x2="${endX}" y2="${endY}" stroke="#173b35" stroke-width=".25" ${style}/>`;
+const metres = value => value.toFixed(2);
+const variant = index => index ? 'B · event-b' : 'A · event-a';
+const selection = () => variant(active);
+
+function drawPlan({mesh, section, review, trees, seats}) {
+    const [start, right, opposite] = mesh.vertices;
+    const band = bands[active];
+    const rect = (x, y, width, depth, fill) =>
+        `<rect x="${x}" y="${y}" width="${width}" height="${depth}" fill="${fill}"/>`;
+    const overlap = review.measurement.intersection;
+    el('plan').innerHTML = `
+        <defs><pattern id="hatch" width="1" height="1" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <line y2="1" stroke="#b92020" stroke-width=".4"/></pattern></defs>
+        ${rect(0, 0, site.width_m, site.depth_m, '#e8eee7')}
+        ${rect(band.x_m, band.y_m, band.width_m, band.depth_m, '#aacbdc')}
+        ${trees.map(([x,y]) => `<circle cx="${x}" cy="${y}" r="1.3" fill="#658b60"/>`).join('')}
+        ${seats.map(s => rect(s.x_m, s.y_m, s.width_m, s.depth_m, '#79543c')).join('')}
+        ${rect(start.x_m, start.y_m, right.x_m - start.x_m, opposite.y_m - start.y_m, '#5b9372')}
+        ${overlap ? rect(overlap.x_m, overlap.y_m, overlap.width_m, overlap.depth_m, 'url(#hatch)') : ''}
+        ${line(0, section.y_m, site.width_m, section.y_m, 'stroke-dasharray="1.2 .8"')}
+        ${label(-4, section.y_m - 1, 'A')}
+        ${label(site.width_m + 1, section.y_m - 1, 'A′')}
+        ${label(0, -2, selection() + ' · 72 × 48 m')}
+        ${line(0, 52, 10, 52)}${line(0, 51, 0, 53)}${line(10, 51, 10, 53)}
+        ${label(12, 53, '10 m')}
+        ${label(62, 53, '+X →')}
+        ${label(62, 56, '+Y ↓')}`;
+}
+
+function drawOrbit({mesh, review, trees, seats}, svg = el('volume'), index = active) {
+    const band = bands[index];
+    const az = orbit.azimuth * Math.PI / 180;
+    const elv = orbit.elevation * Math.PI / 180;
+    const sin = Math.sin(az), cos = Math.cos(az);
+    const project = ({x_m, y_m, z_m}) => {
+        const x = x_m - site.width_m / 2;
+        const y = y_m - site.depth_m / 2;
+        const depth = x * sin + y * cos;
+        return {x: x * cos - y * sin,
+            y: depth * Math.sin(elv) - z_m * Math.cos(elv),
+            depth: depth * Math.cos(elv) + z_m * Math.sin(elv)};
+    };
+    const polygon = (points, fill, attrs = '') =>
+        `<polygon points="${points.map(project).map(({x,y}) => `${x},${y}`).join(' ')}" fill="${fill}" ${attrs}/>`;
+    const ground = (x_m, y_m) => ({x_m, y_m, z_m: 0});
+    const patch = (x,y,w,d) => [ground(x,y), ground(x+w,y), ground(x+w,y+d), ground(x,y+d)];
+    const faces = mesh.faces.slice(1).map((indices, i) => {
+        const points = indices.map(index => mesh.vertices[index]);
+        const depth = points.reduce((sum, point) => sum + project(point).depth, 0) / points.length;
+        return {points, depth, fill: i === 0 ? '#5b9372' : '#315e48'};
+    }).sort((a,b) => a.depth - b.depth);
+    const overlap = review.measurement.intersection;
+    const hatch = svg.id + '-hatch';
+    svg.innerHTML = `
+        <defs><pattern id="${hatch}" width="1" height="1" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <line y2="1" stroke="#b92020" stroke-width=".38"/></pattern></defs>
+        ${polygon(patch(0,0,site.width_m,site.depth_m), '#e8eee7', 'stroke="#36564b" stroke-width=".25"')}
+        ${polygon(patch(band.x_m,band.y_m,band.width_m,band.depth_m), '#aacbdc')}
+        ${seats.map(s => polygon(patch(s.x_m,s.y_m,s.width_m,s.depth_m), '#79543c')).join('')}
+        ${faces.map(face => polygon(face.points, face.fill, 'stroke="#315e48" stroke-width=".08"')).join('')}
+        ${overlap ? polygon(patch(overlap.x_m, overlap.y_m, overlap.width_m, overlap.depth_m)
+            .map(point => ({...point, z_m: review.measurement.threshold_m})), `url(#${hatch})`) : ''}
+        ${trees.map(([x,y]) => {
+            const base = project(ground(x,y));
+            const top = project({x_m:x,y_m:y,z_m:3});
+            return line(base.x,base.y,top.x,top.y) + `<circle cx="${top.x}" cy="${top.y}" r="1.6" fill="#658b60"/>`;
+        }).join('')}
+        ${label(-46,-45,variant(index) + (review.outside_site ? " · Saha dışında — taslak" : ""))}
+        ${label(-46,46,`Azimut ${orbit.azimuth}° · Eğim ${orbit.elevation}°`)}`;
+}
+
+function drawSection({section, review}) {
+    const {ground_m: ground, threshold_m: threshold} = review.measurement;
+    const deck = section.deck;
+    const zScale = 10;
+    const datum = 23;
+    const x = value => 6 + value;
+    const y = value => datum - value * zScale;
+    const top = deck ? Math.min(0, y(threshold) - 11) : 0;
+    const cut = el('section');
+    cut.setAttribute('viewBox', `0 ${top} 88 ${37 - top}`);
+    cut.innerHTML = `
+        ${label(6, top + 4, `A–A′ · ${selection()} · Y = ${metres(section.y_m)} m · bakış +Y`)}
+        ${line(6, y(ground), x(site.width_m), y(ground))}
+        ${label(6, 28, 'Giriş 1 · 0 m')}
+        ${label(60, 28, 'Giriş 2 · 72 m')}
+        ${line(6, 32, 16, 32)}${line(6,31,6,33)}${line(16,31,16,33)}
+        ${label(18, 33, '10 m yatay · düşey ×10')}
+        ${label(62, 33, 'Z = 0.00 m')}
+        ${deck ? (() => {
+            const left = deck[0].x_m, right = deck[1].x_m;
+            const dimY = y(threshold) - 4;
+            return `<polygon points="${deck.map(p => `${x(p.x_m)},${y(p.z_m)}`).join(' ')}" fill="#5b9372"/>
+                ${line(x(left), dimY, x(right), dimY)}
+                ${line(x(left), dimY-1, x(left), dimY+1)}
+                ${line(x(right), dimY-1, x(right), dimY+1)}
+                ${label(x(left), dimY - 1.5, metres(right-left) + ' m')}
+                ${label(Math.min(x(right) + 1, 74), y(threshold) - 1, '+' + metres(threshold) + ' m')}`;
+        })() : label(23, 18, 'Platform kesit dışında')}`;
+}
+
+function updateOrbit(azimuth, elevation) {
+    orbit.azimuth = ((orbit.azimuth + azimuth + 180) % 360 + 360) % 360 - 180;
+    orbit.elevation = Math.min(85, Math.max(10, orbit.elevation + elevation));
+    if (drawing) drawOrbit(drawing);
+    drawComparison();
+}
+el('orbit-left').onclick = () => updateOrbit(-15, 0);
+el('orbit-right').onclick = () => updateOrbit(15, 0);
+el('orbit-up').onclick = () => updateOrbit(0, 10);
+el('orbit-down').onclick = () => updateOrbit(0, -10);
+
+const comparison = [null, null];
+
+async function requestDrawing(index, candidate, band) {
+    const response = await fetch('/api/type14', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({id:index ? 'event-b' : 'event-a', previous:states[index], candidate, band, site})
+    });
+    if (!response.ok) throw Error(await response.text());
+    return response.json();
+}
+
+function drawComparison() {
+    if (comparison.some(data => !data)) return;
+    drawOrbit(comparison[0], el('compare-a'), 0);
+    drawOrbit(comparison[1], el('compare-b'), 1);
+    el('comparison-status').textContent = 'A/B · ortak ortografik çerçeve';
+}
+
+async function loadComparison() {
+    el('comparison-status').textContent = 'Yükleniyor…';
+    try {
+        await Promise.all(states.map(async (deck, index) => {
+            if (comparison[index]) return;
+            const band = bands[index];
+            const data = await requestDrawing(index, deck, band);
+            if (states[index] === deck && bands[index] === band) comparison[index] = data;
+        }));
+        drawComparison();
+    } catch {
+        el('comparison-status').textContent = 'Karşılaştırma yüklenemedi. Sayfayı yenileyin.';
+    }
+}
+
+async function evaluate(candidate, band = bands[active], save = false, index = active) {
+    if (busy) return false;
+    busy = true;
+    el('apply').disabled = el('a').disabled = el('b').disabled = true;
+    try {
+        const data = await requestDrawing(index, candidate, band);
+        const {measurement, outside_site} = data.review;
+        if (save) history[index] = {deck:states[index], band:bands[index]};
+        active = index;
+        states[index] = candidate;
+        bands[index] = band;
+        draw(candidate);
+        drawing = comparison[index] = data;
+        drawPlan(data);
+        drawOrbit(data);
+        drawSection(data);
+        drawComparison();
+        el('status').textContent = (outside_site ? 'Saha dışında — taslak. ' : '') +
+            `Platform: ${metres(measurement.footprint_m2)} m² · Çakışma: ${metres(measurement.overlap_m2)} m² · ` +
+            (measurement.conflict ? 'Çakışma var' : 'Çakışma yok') +
+            ` · Giriş kotu: +${metres(measurement.threshold_m)} m`;
+        return true;
+    } catch (error) {
+        draw(states[active]);
+        el('status').textContent = 'Girdi reddedildi; önceki platform korundu. ' + error.message;
+        return false;
+    } finally {
+        busy = false;
+        el('apply').disabled = el('a').disabled = el('b').disabled = false;
+    }
+}
 el('form').onsubmit=e=>{e.preventDefault();const candidate=Object.fromEntries(fields.map(k=>[k,Number(el(k).value)]));const band={...bands[active],y_m:Number(el('route_y').value),depth_m:Number(el('route_depth').value)};void evaluate(candidate,band,true)};
-el('cancel').onclick=()=>draw(states[active]);el('undo').onclick=()=>{const prior=history[active];if(prior){history[active]=null;void evaluate(prior.deck,prior.band)}};
-for(const [id,index] of [['a',0],['b',1]])el(id).onclick=()=>{if(!busy){active=index;void evaluate(states[index])}};
-draw(states[0]);void evaluate(states[0]);
+el('cancel').onclick=()=>draw(states[active]);el('undo').onclick=async()=>{const index=active;const prior=history[index];if(prior && await evaluate(prior.deck,prior.band)) history[index]=null};
+for(const [id,index] of [['a',0],['b',1]])el(id).onclick=()=>void evaluate(states[index],bands[index],false,index);
+draw(states[0]);void evaluate(states[0]).then(loadComparison);
 </script></body></html>

@@ -8,9 +8,9 @@
 | P03 | [prompts/P03_tests.md](P03_tests.md) | Contract tests run; implementation and review pending |
 | P04 | [prompts/P04_geometry.md](P04_geometry.md) | Partial geometry implemented; remaining checks pending |
 | P05 | [prompts/P05_editor.md](P05_editor.md) | Browser checks passed; pair reports review complete |
-| P06 | [prompts/P06_drawing.md](P06_drawing.md) | NOT_RUN |
-| P07 | [prompts/P07_instruments.md](P07_instruments.md) | NOT_RUN |
-| P08 | [prompts/P08_exchange.md](P08_exchange.md) | NOT_RUN |
+| P06 | [P06_drawing.md](P06_drawing.md) | Teaching drawings, live K1 and A3 print checks PASS; partner review pending |
+| P07 | [P07_instruments.md](P07_instruments.md) | NOT_RUN |
+| P08 | [P08_exchange.md](P08_exchange.md) | NOT_RUN |
 | P09 | [prompts/P09_signature.md](P09_signature.md) | NOT_RUN |
 | P10 | [prompts/P10_harden.md](P10_harden.md) | NOT_RUN |
 | P11 | [prompts/P11_coldstart.md](P11_coldstart.md) | NOT_RUN |
@@ -38,3 +38,7 @@ Before a phase, adapt its draft against docs/BRIEF.md and commit the pair's chan
 | 2026-12-09 | P05 | Codex closure review | Codex | cargo fmt --check, cargo test --locked (17 tests), git diff --check PASS. [Evidence](../docs/evidence/P05_editor.md) | Independent AutoCAD check and agreed rejection through save/reopen NOT_RUN. | No new commit |
 
 | 2026-12-09 | P05 | Codex browser verification | Codex | A / event-a 8 m edge: contact and gap = 0.00 m², 0.05 m penetration = 0.40 m², width -1 m rejected and prior geometry retained. [Evidence](../docs/evidence/P05_editor.md) | AutoCAD and save/reopen NOT_RUN. | Working tree |
+
+| 2026-12-09 | P06 | Codex implementation and browser verification | Codex | cargo fmt --check, cargo test --locked (17 tests), JavaScript syntax and live K1 at port 7436 PASS. [Evidence](../docs/evidence/P06_drawing.md) | Partner review, saved screenshots and print preview NOT_RUN. Site preflight BLOCKED. | Working tree |
+
+| 2026-12-09 | P06 | Codex drawing and print verification | Codex | Chromium /type14 on port 7437: 24.00 m scale check, matched camera, variant isolation, K1, height, rejected width and draft warning PASS. Browser print generated two A3 landscape pages. [Evidence](../docs/evidence/P06_drawing.md) | Partner review NOT_RUN. Site preflight BLOCKED. | Working tree |

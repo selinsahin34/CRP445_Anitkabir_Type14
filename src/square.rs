@@ -62,6 +62,22 @@ pub struct SiteReview {
     pub outside_site: bool,
 }
 
+#[derive(Serialize)]
+pub struct DrawingSection {
+    pub y_m: f64,
+    pub deck: Option<[Point3; 4]>,
+}
+
+/// Cut along the route centreline, looking in the positive Y direction.
+pub fn drawing_section(mesh: &DeckMesh, band: Band) -> DrawingSection {
+    let y_m = band.y_m + band.depth_m / 2.0;
+    let vertices = &mesh.vertices;
+    let deck = (vertices[0].y_m..=vertices[2].y_m)
+        .contains(&y_m)
+        .then(|| [0, 1, 5, 4].map(|i| Point3 { y_m, ..vertices[i] }));
+    DrawingSection { y_m, deck }
+}
+
 /// A valid out-of-bounds deck remains visible as a draft; invalid edits do not mutate it.
 pub fn apply_on_site(
     active: &mut DeckState,
