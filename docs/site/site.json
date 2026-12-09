@@ -8,10 +8,10 @@
     "mode": "local_metric",
     "units": "m",
     "origin": "pending: exact local origin and control point are not registered",
-    "axes": "Proposed X along the long plaza side and Y along the short side; axis directions and north are pending.",
+    "axes": "Provisional +X follows the line from EPSG:3857 point (3655290.618, 4855038.810) to (3655422.731, 4855143.235); +Y is perpendicular counterclockwise. Selected satellite corners are approximate.",
     "vertical_datum": "Proposed local Z=0 m at plaza paving under the deck; absolute elevation and slope pending.",
-    "north_deg": null,
-    "source_crs": "pending: map reference and CRS have not been verified",
+    "north_deg": 308.323614,
+    "source_crs": "EPSG:3857 as shown in the QGIS measurement screenshot; approximate satellite-derived coordinates",
     "horizontal_reference": "Approximate map point 39.924989 N, 32.836864 E; not surveyed control.",
     "to_local_metres": "pending: no reproducible transformation or registered base",
     "geographic_north_deg": null
@@ -21,10 +21,19 @@
       "id": "plaza-dimensions",
       "kind": "reference",
       "origin": "Anıtkabir Komutanlığı, Anıt Blok Hakkında: https://www.anitkabir.tsk.tr/02_insaasi/anit_blok_hakkinda.html",
-      "permission": "pending: reuse rights and site access permission have not been verified",
+      "permission": "Student-authored summary of public source; no site-access or imagery-reuse permission is claimed.",
       "observed_on": "2026-12-09",
-      "path": "pending",
-      "sha256": "pending"
+      "path": "docs/site/plaza_source_record.md",
+      "sha256": "9a490c26a8064e3098d2a7a6eb3e8ee91bff6c179c5cee1b1bc9592b1eeab18c"
+    },
+    {
+      "id": "qgis-preliminary",
+      "kind": "record",
+      "origin": "Student-captured QGIS screenshot, Google Satellite background, preliminary desk measurement",
+      "permission": "Screenshot supplied by project participant; Google imagery reuse rights remain unresolved.",
+      "observed_on": "2026-12-09",
+      "path": "docs/site/qgis_preliminary_measurement.png",
+      "sha256": "ce00c81e1d1bb53758908c2b5a986711fc08f7fb6252557d6b9a9371e473cb78"
     }
   ],
   "calibration": [
@@ -47,6 +56,17 @@
       "tolerance_rationale": "pending: independent base measurement and defensible tolerance not yet established"
     }
   ],
+  "preliminary_qgis": {
+    "source_id": "qgis-preliminary",
+    "status": "approximate screen measurement, not a registered model calibration",
+    "long_side_m": 129.125,
+    "short_side_m": 83.442,
+    "reference_long_m": 129.0,
+    "reference_short_m": 84.25,
+    "scaled_short_m": 83.36122362052274,
+    "scaled_short_residual_m": -0.88877637947726,
+    "screening_tolerance_m": 2.0
+  },
   "assumptions": [
     {"status": "unknown", "release_critical": true, "statement": "Registered site base, scale control, coordinate transform and north remain pending."},
     {"status": "unknown", "release_critical": true, "statement": "Public access, permission, rim step, grade, crossfall, route width and headroom remain pending."}
