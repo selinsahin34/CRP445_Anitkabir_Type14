@@ -35,7 +35,7 @@
       "status": "PASS",
       "observation": "Opened the packaged project, switched to A and confirmed the 240 square metre footprint with 144 square metres of overlap before the live move.",
       "evidence": "docs/evidence/P13_package.md",
-      "sha256": "2aea4ebfe95427ce8a8bf81dfd3c643af2d6c90417edf2d601db7f9baa61d241",
+      "sha256": "f70d4831cca4797434fe7c68c81f1f46e304ada6fe03748964728051cd0c0de4",
       "reviewer": ""
     },
     "boundary": {
@@ -56,7 +56,7 @@
       "status": "PASS",
       "observation": "In the live narrow editor, changing the A deck anchor from 19 to 27 metres removed the hatch and reduced the overlap to zero.",
       "evidence": "docs/evidence/P13_package.md",
-      "sha256": "2aea4ebfe95427ce8a8bf81dfd3c643af2d6c90417edf2d601db7f9baa61d241",
+      "sha256": "f70d4831cca4797434fe7c68c81f1f46e304ada6fe03748964728051cd0c0de4",
       "reviewer": ""
     },
     "variant_isolation": {
@@ -77,21 +77,21 @@
       "status": "PASS",
       "observation": "The reopened project selected event-b. Its XYZ and the regenerated atlas matched the saved exports, and the separate board names the same placement.",
       "evidence": "docs/evidence/P13_package.md",
-      "sha256": "2aea4ebfe95427ce8a8bf81dfd3c643af2d6c90417edf2d601db7f9baa61d241",
+      "sha256": "f70d4831cca4797434fe7c68c81f1f46e304ada6fe03748964728051cd0c0de4",
       "reviewer": ""
     },
     "desktop": {
       "status": "PASS",
       "observation": "At 1440 by 900 the saved B selection opened as event-b with the full form available and no horizontal scrolling.",
       "evidence": "docs/evidence/P13_package.md",
-      "sha256": "2aea4ebfe95427ce8a8bf81dfd3c643af2d6c90417edf2d601db7f9baa61d241",
+      "sha256": "f70d4831cca4797434fe7c68c81f1f46e304ada6fe03748964728051cd0c0de4",
       "reviewer": ""
     },
     "narrow": {
       "status": "PASS",
       "observation": "At 390 by 844 the live A K1 edit completed without horizontal overflow; the high-density viewport capture retains the geometry, form and overlap status.",
       "evidence": "docs/evidence/P13_package.md",
-      "sha256": "2aea4ebfe95427ce8a8bf81dfd3c643af2d6c90417edf2d601db7f9baa61d241",
+      "sha256": "f70d4831cca4797434fe7c68c81f1f46e304ada6fe03748964728051cd0c0de4",
       "reviewer": ""
     },
     "keyboard": {
@@ -112,7 +112,7 @@
       "status": "BLOCKED",
       "observation": "Team reports an on-site measurement visit. The official site preflight remains blocked pending a documented route and point measurements.",
       "evidence": "docs/evidence/P13_package.md",
-      "sha256": "2aea4ebfe95427ce8a8bf81dfd3c643af2d6c90417edf2d601db7f9baa61d241",
+      "sha256": "f70d4831cca4797434fe7c68c81f1f46e304ada6fe03748964728051cd0c0de4",
       "reviewer": ""
     },
     "design_review": {
@@ -133,7 +133,7 @@
       "status": "PASS",
       "observation": "The official design check accepted the B atlas, with a 40 millimetre digital scale bar and 96 millimetre plotted deck width on sheet two.",
       "evidence": "docs/evidence/P13_package.md",
-      "sha256": "2aea4ebfe95427ce8a8bf81dfd3c643af2d6c90417edf2d601db7f9baa61d241",
+      "sha256": "f70d4831cca4797434fe7c68c81f1f46e304ada6fe03748964728051cd0c0de4",
       "reviewer": ""
     }
   }

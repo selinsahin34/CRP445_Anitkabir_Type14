@@ -52,9 +52,11 @@ Seçilen geçişte **net geçiş genişliği, rıht yüksekliği, boyuna eğim, 
 | Kontrol | Ekibin bildirdiği değer ve dayanak |
 | --- | --- |
 | Tek enine ölçüm | Görsel 1’de **13,93 m**. En dar net geçiş genişliği açık. |
-| Boyuna yükseklik profili | Google Earth Pro’da **347 m** boyunca **904–905 m** kot aralığı, Görsel 2. Geçiş noktasındaki eğim açık. |
-| Enine yükseklik profili | Google Earth Pro’da **112 m** boyunca **902–905 m** kot aralığı, Görsel 3. Geçiş noktasındaki eğim açık. |
+| Boyuna yükseklik profili | Google Earth Pro’da **347 m** boyunca **904–905 m** kot aralığı, Görsel 2. |
+| Enine yükseklik profili | Google Earth Pro’da **112 m** boyunca **902–905 m** kot aralığı, Görsel 3. |
+| Geçişte boyuna eğim | **%1** — Ekibin bildirdiği saha ölçümü. |
+| Geçişte enine eğim | **%1** — Ekibin bildirdiği saha ölçümü. |
 | Basamak yüksekliği | **15 cm** — Ekibin bildirdiği saha ölçümü. |
 | Baş mesafesi | **Üstü açık** — Ekibin bildirdiği saha gözlemi. |
 
-Ekip, Anıtkabir’e giderek tabloda bildirdiği değerleri metre ve profesyonel ölçüm aletleriyle yerinde kontrol ettiğini bildirdi. Ölçüm föyü ve nokta krokisi henüz eklenmedi. **13,93 m** için tek kesit bildirildi. Bu kesitin en dar nokta olduğu ve geçişteki boyuna ve enine eğim yüzdeleri henüz belgelenmedi. Ekibin saha teyidiyle **15 cm rıht** tasarım varsayımından ekipçe bildirilen saha ölçüsüne güncellendi.
+Ekip ölçümleri Anıtkabir’de metre ve profesyonel ölçüm aletleriyle yaptığını bildirdi. Ölçüm föyü ve nokta krokisi henüz eklenmedi. **13,93 m** için tek kesit bildirildi. Bu kesitin en dar nokta olduğu henüz belgelenmedi.
