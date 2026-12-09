@@ -35,7 +35,7 @@
       "status": "PASS",
       "observation": "Opened the packaged project, switched to A and confirmed the 240 square metre footprint with 144 square metres of overlap before the live move.",
       "evidence": "docs/evidence/P13_package.md",
-      "sha256": "092a3c762c715a2fd5b87c997ebcb45697e8980b008e4b34c9c55d4dab9f6957",
+      "sha256": "f41fe17e0b93641b942be7f3cd9518762d106c410889c211e1b31633fa8685f5",
       "reviewer": ""
     },
     "boundary": {
@@ -56,7 +56,7 @@
       "status": "PASS",
       "observation": "In the live narrow editor, changing the A deck anchor from 19 to 27 metres removed the hatch and reduced the overlap to zero.",
       "evidence": "docs/evidence/P13_package.md",
-      "sha256": "092a3c762c715a2fd5b87c997ebcb45697e8980b008e4b34c9c55d4dab9f6957",
+      "sha256": "f41fe17e0b93641b942be7f3cd9518762d106c410889c211e1b31633fa8685f5",
       "reviewer": ""
     },
     "variant_isolation": {
@@ -77,21 +77,21 @@
       "status": "PASS",
       "observation": "The reopened project selected event-b. Its XYZ and the regenerated atlas matched the saved exports, and the separate board names the same placement.",
       "evidence": "docs/evidence/P13_package.md",
-      "sha256": "092a3c762c715a2fd5b87c997ebcb45697e8980b008e4b34c9c55d4dab9f6957",
+      "sha256": "f41fe17e0b93641b942be7f3cd9518762d106c410889c211e1b31633fa8685f5",
       "reviewer": ""
     },
     "desktop": {
       "status": "PASS",
       "observation": "At 1440 by 900 the saved B selection opened as event-b with the full form available and no horizontal scrolling.",
       "evidence": "docs/evidence/P13_package.md",
-      "sha256": "092a3c762c715a2fd5b87c997ebcb45697e8980b008e4b34c9c55d4dab9f6957",
+      "sha256": "f41fe17e0b93641b942be7f3cd9518762d106c410889c211e1b31633fa8685f5",
       "reviewer": ""
     },
     "narrow": {
       "status": "PASS",
       "observation": "At 390 by 844 the live A K1 edit completed without horizontal overflow; the high-density viewport capture retains the geometry, form and overlap status.",
       "evidence": "docs/evidence/P13_package.md",
-      "sha256": "092a3c762c715a2fd5b87c997ebcb45697e8980b008e4b34c9c55d4dab9f6957",
+      "sha256": "f41fe17e0b93641b942be7f3cd9518762d106c410889c211e1b31633fa8685f5",
       "reviewer": ""
     },
     "keyboard": {
@@ -110,9 +110,9 @@
     },
     "site_review": {
       "status": "BLOCKED",
-      "observation": "Selin Sahin and Asude K. Coban reported on-site checks, including 13.93 m minimum clear width and 1% longitudinal slope and crossfall. The official site gate remains blocked pending route documentation and verification of release-critical site assumptions.",
+      "observation": "The team supplied field measurements, implementation conditions, and a screenshot with north and scale. The approximate site transformation matches the classroom tolerance. The real-site gate remains blocked on registered geometry and site-specific access and installation rules.",
       "evidence": "docs/evidence/P13_package.md",
-      "sha256": "092a3c762c715a2fd5b87c997ebcb45697e8980b008e4b34c9c55d4dab9f6957",
+      "sha256": "f41fe17e0b93641b942be7f3cd9518762d106c410889c211e1b31633fa8685f5",
       "reviewer": ""
     },
     "design_review": {
@@ -133,7 +133,7 @@
       "status": "PASS",
       "observation": "The official design check accepted the B atlas, with a 40 millimetre digital scale bar and 96 millimetre plotted deck width on sheet two.",
       "evidence": "docs/evidence/P13_package.md",
-      "sha256": "092a3c762c715a2fd5b87c997ebcb45697e8980b008e4b34c9c55d4dab9f6957",
+      "sha256": "f41fe17e0b93641b942be7f3cd9518762d106c410889c211e1b31633fa8685f5",
       "reviewer": ""
     }
   }

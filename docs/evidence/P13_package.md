@@ -28,6 +28,12 @@ The team reported a single 13.93 m cross measurement and two Google Earth Pro el
 
 ### Subsequent field confirmation
 
+The satellite map shared by the team in chat visibly includes a north arrow at lower left and a 0–300 m graphic scale at upper left. The Lions Road–Ceremonial Plaza connection is visible. This confirms the map annotations. Registration of the Rust model to the map has not been checked. The team supplied three implementation conditions covering public circulation, accessible platform use and protection of historic paving. They are recorded in README as design conditions. Site-specific permission for an actual installation was not established.
+
+### Final package scope
+
+The existing [site dossier](../site/site.json) provides a preliminary transformation from EPSG:3857 to EPSG:32636 and local metres. Scaling the selected long side to 129.00 m gives an adjacent side of 83.36 m, about 0.89 m below the published 84.25 m. This passes the dossier’s 2 m classroom screening tolerance. The exported 72 × 48 m K1 rectangle and circulation band retain the course fixture dimensions. Their overlap result applies to K1. Real-site release still requires registered site geometry and resolution of site-specific access and installation rules.
+
 The [measurement sheet and schematic](P13_olcum_foyu.md) consolidate the five checks from the team's reported notes. Exact measurement point coordinates were not supplied.
 
 The team reports visiting Anıtkabir and checking its previously supplied values on site with a tape measure and professional measuring instruments. The team confirmed the 13.93 m cross measurement, the 15 cm riser and the open-air condition. The original elevation ranges remain documented as Google Earth Pro profiles. The team subsequently confirmed a 1% longitudinal slope and a 1% crossfall measured on site at the crossing. The team supplied reported values without a georeferenced point sketch. Selin Sahin and Asude K. Coban subsequently confirmed that they measured 13.93 m on site at the narrowest clear point of the crossing. The field visit is recorded as a participant report. The official site gate remains BLOCKED.

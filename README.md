@@ -60,3 +60,9 @@ Seçilen geçiş için ekibin saha ölçümleri aşağıda kayıtlıdır. K1’d
 | Baş mesafesi | **Üstü açık** — Ekibin bildirdiği saha gözlemi. |
 
 Selin Şahin ve Asude K. Çoban ölçümleri Anıtkabir’de metre ve profesyonel ölçüm aletleriyle yaptıklarını ve **13,93 m**’nin geçişin en dar net açıklığı olduğunu teyit etti. Beş kontrolün tamamı ölçüm föyünde ve şematik krokide gösteriliyor. [Saha ölçüm föyü](docs/evidence/P13_olcum_foyu.md)
+
+### Uygulama koşulları
+
+- **Yaya geçişi.** Kurulum, kullanım ve söküm boyunca kesintisiz, güvenli ve erişilebilir bir ziyaretçi geçişi bırakılır. Mevcut güzergâh kapanacaksa alternatif geçiş Komutanlıkla belirlenir ve sahada işaretlenir.
+- **Platform.** Açık kalan net geçiş genişliği planda gösterilir. Platform sabitlenir ve yüzeyi ıslakken de kaymaya dirençli olur. Kot farkı varsa erişilebilir geçiş çözümü kesitte gösterilir. [Erişilebilirlik Kılavuzu](https://www.aile.gov.tr/media/163396/erisilebilirlik_kilavuzu_binalar_2024.pdf#page=31)
+- **Tarihî döşeme.** Platform özgün taş döşemeyi delmeden veya döşemeye ankraj yapmadan sökülebilir şekilde tasarlanır. Fiziksel müdahale veya kullanım değişikliği halinde, 2863 sayılı Kanun’un 9 ve 10. maddeleri kapsamında hangi koruma onayının gerektiği Komutanlıktan yazılı olarak teyit edilir.
