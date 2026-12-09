@@ -4,6 +4,8 @@
 
 **Student decision:** Use the officially published 129.00 × 84.25 m dimensions as the accepted classroom project dimensions. This acceptance does not establish surveyed corner coordinates, permission, or the suitability of the selected satellite-image boundary.
 
+**Teaching fallback:** Asude reported that the instructor gave permission to use the approximate model for the course. The instructor's name and a written confirmation were not supplied. This reported teaching permission is not represented as site access, imagery reuse permission, or verification of the actual route.
+
 ## Sources and access
 
 - [Anıtkabir Komutanlığı, Anıt Blok Hakkında](https://www.anitkabir.tsk.tr/02_insaasi/anit_blok_hakkinda.html), accessed 2026-12-09: the page publishes the plaza dimensions as 129 × 84.25 m and describes access from Aslanlı Yol and the flagpole-side stairs. It does not provide this project's registered drawing or its route measurements.
@@ -46,7 +48,9 @@ Kullanıcı daha sonra köşeleri sırasıyla sol alt, sol üst, sağ üst ve sa
 
 Son paylaşılan QGIS görüntüsünde komşu kenarlar 129,125 m ve 83,442 m'dir. Aritmetik ölçekte 83,442 × 129 / 129,125 = **83,36 m**; 84,25 m'ye göre fark **−0,89 m** olup önceden belirtilen ±2,00 m keşif eşiğinin içindedir. Değerler `site.json` içindeki `preliminary_qgis` alanına aktarılmıştır. Bunlar kayıtlı ve ölçeklendirilmiş bir model dosyası ya da resmî köşe kontrolü yerine geçmez.
 
-Kullanıcı, Bearing sonuçlarını köşelere sırayla tek tek tıklayarak aldığını açıkladı; bunlar bir kenarın iki uçlu doğrultusu olarak kullanılmadı. Geçici çalışma çerçevesinde yukarıdaki iki nokta arasındaki yön +X seçildi; +Y buna saat yönünün tersine diktir. Bu açık tanımla kuzeyin +X'ten saat yönündeki açısı yaklaşık **308,32°** olarak `north_deg` alanına kaydedildi. Bu, uydu köşelerinden türetilmiş yaklaşık yönlendirmedir; resmî röleve veya proje dönüşümü değildir. Ölçüm tablosu sırasının kullanıcının ekran köşe adlarıyla kesin eşleştirilmesi ve yerel koordinat dönüşümü doğrulanmadı.
+Kullanıcı, Bearing sonuçlarını köşelere sırayla tek tek tıklayarak aldığını açıkladı; bunlar bir kenarın iki uçlu doğrultusu olarak kullanılmadı. Sonraki yaklaşık modelde EPSG:3857 nokta koordinatları EPSG:32636'ya çevrildi; ilk noktadan ikinciye +X, buna saat yönünde dik yön +Y seçildi. Bu yerel tanımla kuzeyin +X'ten saat yönündeki açısı yaklaşık **308,11°**'dir. Önceki 308,32° hesabı EPSG:3857 gridine dayanıyordu; yeni değer UTM gridinden türetilmiştir. Bu yaklaşık yönlendirme resmî röleve değildir.
+
+Kullanıcının QGIS ekranındaki dört nokta kullanılarak [yaklaşık yerel model](preliminary_local_model.json) oluşturuldu. İlk kenar 129,00 m'ye ölçeklendi; bitişik kenar **83,36 m**, 84,25 m'den farkı **−0,89 m** çıktı. İlk kenarın ±0,01 m sınırı sadece ölçekleme işleminin sayısal kapanış kontrolüdür; kısa kenar için önceden belirtilen ±2,00 m keşif eşiği kullanıldı. Köşeler bağımsız saha rölevesi değildir; görüntü kullanım hakları ve gerçek sınır doğrulaması açık kalır.
 
 ## Existing / A / B comparison, schematic only
 

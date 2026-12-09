@@ -1,19 +1,20 @@
 {
   "schema": "crp445.site/3",
   "type": "14",
-  "mode": "measured",
+  "mode": "teaching",
+  "fallback_approval": "Course instructor approval reported by Asude in conversation; instructor identity and written confirmation not provided.",
   "site_id": "ANK-ANITKABIR-TOREN",
   "scope": "Classroom comparison of a temporary event deck at the center or edge of Anıtkabir Ceremonial Plaza and its overlap with a proposed walking band.",
   "coordinates": {
     "mode": "local_metric",
     "units": "m",
-    "origin": "pending: exact local origin and control point are not registered",
-    "axes": "Provisional +X follows the line from EPSG:3857 point (3655290.618, 4855038.810) to (3655422.731, 4855143.235); +Y is perpendicular counterclockwise. Selected satellite corners are approximate.",
+    "origin": "Approximate selected QGIS first corner, transformed to EPSG:32636: E=485988.618 m, N=4419437.729 m; not surveyed.",
+    "axes": "Local +X follows screenshot point 1 to point 2; +Y is its clockwise perpendicular in the UTM grid; Z up. Both axes are approximate.",
     "vertical_datum": "Proposed local Z=0 m at plaza paving under the deck; absolute elevation and slope pending.",
-    "north_deg": 308.323614,
+    "north_deg": 308.1085548316643,
     "source_crs": "EPSG:3857 as shown in the QGIS measurement screenshot; approximate satellite-derived coordinates",
     "horizontal_reference": "Approximate map point 39.924989 N, 32.836864 E; not surveyed control.",
-    "to_local_metres": "pending: no reproducible transformation or registered base",
+    "to_local_metres": "Transform EPSG:3857 points to EPSG:32636, subtract recorded UTM origin, project onto stored +X/+Y unit vectors and multiply by 129/anchor length; see preliminary_local_model.json.",
     "geographic_north_deg": null
   },
   "sources": [
@@ -39,21 +40,21 @@
   "calibration": [
     {
       "role": "anchor",
-      "source_id": "plaza-dimensions",
-      "segment": "Published long side, proposed scale anchor",
+      "source_id": "qgis-preliminary",
+      "segment": "Selected first long edge in preliminary local model",
       "known_m": 129.0,
-      "model_m": null,
-      "max_error_m": null,
-      "tolerance_rationale": "pending: base and defensible tolerance not yet established"
+      "model_m": 129.0,
+      "max_error_m": 0.01,
+      "tolerance_rationale": "Numerical closure only after scaling this edge to 129 m; this is not a survey accuracy tolerance."
     },
     {
       "role": "independent",
-      "source_id": "plaza-dimensions",
-      "segment": "Published short side, proposed separate scale check",
+      "source_id": "qgis-preliminary",
+      "segment": "Adjacent short edge in preliminary local model",
       "known_m": 84.25,
-      "model_m": null,
-      "max_error_m": null,
-      "tolerance_rationale": "pending: independent base measurement and defensible tolerance not yet established"
+      "model_m": 83.36145804957734,
+      "max_error_m": 2.0,
+      "tolerance_rationale": "Predeclared approximate two-metre classroom screening limit; not a verified survey tolerance."
     }
   ],
   "preliminary_qgis": {
@@ -68,8 +69,16 @@
     "screening_tolerance_m": 2.0
   },
   "assumptions": [
-    {"status": "unknown", "release_critical": true, "statement": "Registered site base, scale control, coordinate transform and north remain pending."},
-    {"status": "unknown", "release_critical": true, "statement": "Public access, permission, rim step, grade, crossfall, route width and headroom remain pending."}
+    {
+      "status": "unknown",
+      "release_critical": true,
+      "statement": "Registered site base, scale control, coordinate transform and north remain pending."
+    },
+    {
+      "status": "unknown",
+      "release_critical": true,
+      "statement": "Public access, permission, rim step, grade, crossfall, route width and headroom remain pending."
+    }
   ],
   "rule_register": [
     {

@@ -1,0 +1,60 @@
+{
+  "purpose": "Approximate classroom model derived from user-selected Google Satellite QGIS screenshot; not a surveyed boundary",
+  "source_screenshot": "docs/site/qgis_preliminary_measurement.png",
+  "source_crs": "EPSG:3857",
+  "metric_intermediate_crs": "EPSG:32636",
+  "source_points": [
+    [
+      3655290.618,
+      4855038.81
+    ],
+    [
+      3655422.731,
+      4855143.235
+    ],
+    [
+      3655489.051,
+      4855056.824
+    ],
+    [
+      3655356.879,
+      4854952.067
+    ]
+  ],
+  "metric_origin": [
+    485988.61842833675,
+    4419437.728616793
+  ],
+  "positive_x_unit": [
+    0.786842883576058,
+    0.6171533655143704
+  ],
+  "positive_y_unit": [
+    0.6171533655143704,
+    -0.786842883576058
+  ],
+  "anchor_raw_m": 129.07361511598768,
+  "scale_factor": 0.9994296656530343,
+  "units": "m",
+  "local_points": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      129.0,
+      0.0
+    ],
+    [
+      128.131049,
+      83.356929
+    ],
+    [
+      -1.06257,
+      83.529129
+    ]
+  ],
+  "anchor_target_m": 129.0,
+  "short_side_model_m": 83.36145804957734,
+  "limitations": "Selected imagery corners and imagery rights remain unverified; local model is not a survey."
+}
