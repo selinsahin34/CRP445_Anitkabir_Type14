@@ -1,0 +1,9 @@
+# P03 Type 14 contract tests
+
+- Pre-state: P01 generic starter, 11 existing tests. P02 site preflight remains blocked; no measured-site assertion is made here.
+- Test data in `tests/type14_contract.rs`: K1 teaching base 72 × 48 m, band y=21–27 m, 24 × 10 m deck at y=19 m, expected 240 m² footprint and 144 m² overlap; edit y=27 m expects zero overlap. X=0 m is a teaching fixture choice, not a site observation.
+- Pair-proposed edge case: 8 m deck edge touches a straight band, then shifts 0.05 m in/out; expected 0, 0.40 and 0 m². These inputs are an artificial geometry fixture, not the surveyed site. An invalid width must leave the prior valid deck unchanged. Height changes +0.15 to +0.45 m must retain ground and overlap, and negative height must be refused.
+- `src/square.rs` is a public contract seam only: `apply_deck` returns `NotImplemented` without mutation for every input. It is not an implemented editor or a working geometry model. Each valid and invalid transaction is intended to use this same entry point in P04.
+- `cargo fmt` completed successfully. The first `cargo test --locked` attempt could not replace the running editor executable on Windows (OS error 5); the server was left open.
+- With `CARGO_TARGET_DIR=target/p03-tests`, `cargo test --locked` compiled successfully: all 11 legacy starter tests passed; all 4 new Type 14 tests failed at their first valid-operation expectation with `NotImplemented` (exit 101). No Type 14 geometry assertions after those expectations have run. These failures are intentional implementation gaps, not passes.
+- NOT_RUN: actual Type 14 live edit, measured section and mesh, second-door visibility, partner fixture review, independent AutoCAD check, and any site-validation claim. The height test currently names the threshold and datum contract; it does not yet test a mesh or doorway.

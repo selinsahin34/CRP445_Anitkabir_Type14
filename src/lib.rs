@@ -1,6 +1,7 @@
 pub mod locale;
 pub mod print;
 pub mod scene3d;
+pub mod square;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::fmt::Write;
