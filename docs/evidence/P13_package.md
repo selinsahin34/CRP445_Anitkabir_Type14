@@ -25,3 +25,7 @@ Reviewed implementation commit: `74e0e53fb1fe63841d488e5b801b1c9e723b4b74` (P12 
 Files changed: README.md, P13 plan and prompt log, the selected project/XYZ/A3, A2 board, slots 04–06, this evidence file and the draft hash-bound `release.json`.
 
 The team reported a single 13.93 m cross measurement and two Google Earth Pro elevation profiles for the Lions Road–plaza connection. They proposed a 15 cm riser assumption and reported an open-air appearance from an aerial photo. The images were unavailable for inspection. [README](../../README.md#aslanlı-yoltören-meydanı-bağlantısı-için-ekip-notları) records the reported values. The field checks remain NOT_RUN.
+
+### Subsequent field confirmation
+
+The team reports visiting Anıtkabir and checking its previously supplied values on site with a tape measure and professional measuring instruments. The team confirmed the 13.93 m cross measurement, the 15 cm riser and the open-air condition. The original elevation ranges remain documented as Google Earth Pro profiles. A field sheet, point sketch and local longitudinal and transverse slope percentages were not supplied. The narrowest clear width is unresolved because the reported width represents one transect. The field visit is recorded as a participant report. The official site gate remains BLOCKED.
