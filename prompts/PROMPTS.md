@@ -11,7 +11,7 @@
 | P06 | [P06_drawing.md](P06_drawing.md) | Teaching drawings, live K1 and A3 print checks PASS; partner review pending |
 | P07 | [P07_instruments.md](P07_instruments.md) | Browser and contract checks PASS; navigator and partner review pending |
 | P08 | [P08_exchange.md](P08_exchange.md) | Portable project and Rust export checks PASS; partner review pending |
-| P09 | [prompts/P09_signature.md](P09_signature.md) | NOT_RUN |
+| P09 | [P09_signature.md](P09_signature.md) | SKIPPED; core regression PASS |
 | P10 | [prompts/P10_harden.md](P10_harden.md) | NOT_RUN |
 | P11 | [prompts/P11_coldstart.md](P11_coldstart.md) | NOT_RUN |
 | P12 | [prompts/P12_audit.md](P12_audit.md) | NOT_RUN |
@@ -48,3 +48,5 @@ Before a phase, adapt its draft against docs/BRIEF.md and commit the pair's chan
 | 2026-12-09 | P08 | Codex API, Chromium and PDF verification | Codex | 20 Rust tests PASS. Both variants reopen, wrong-unit and malformed files refuse atomically, and the rejected width case preserves 0.40 m² on reopen. Rust outputs verified, including two A3 sheets and 40 mm bar. [Evidence](../docs/evidence/P08_roundtrip.md) | Partner review NOT_RUN. Release site preflight BLOCKED. | Working tree |
 
 | 2026-12-09 | P08 | Codex final lineage check | Codex | Port 7440: A/B project schema and variant matched PDF and XYZ, 40 mm scale bar verified, draft reopened and both accepted exports refused. 20 tests PASS. [Evidence](../docs/evidence/P08_roundtrip.md) | Partner review NOT_RUN. Site preflight BLOCKED. | Working tree |
+
+| 2026-12-09 | P09 | Codex decision and core regression | Codex | 20 Rust tests PASS. K1 move, isolated B, invalid width and unit rejection, round-trip, selected XYZ and two-page atlas verified again. [Evidence](../docs/evidence/P09_signature.md) | Optional service-route extension SKIPPED. Site preflight BLOCKED. | Working tree |
