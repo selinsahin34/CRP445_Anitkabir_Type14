@@ -29,3 +29,11 @@ Technical view: Two square axonometrics and one measured circulation plan or sec
 ## Pair brief
 
 Read [BRIEF.md](BRIEF.md) for the approved project-specific decisions.
+
+## P08 portable Type 14 records
+
+`crp445.studio.14/1` stores metres, the K1 teaching site and datum, ordered variants `A` / `event-a` and `B` / `event-b`, their independent deck and route placements, the selected variant ID and separate view angles. The editor opens and saves this version through Rust validation before replacing the live study. Valid drafts can be saved as projects and reopened with their checks. Accepted XYZ and atlas exports require both placements to fit the teaching site. Existing browser review checkpoints use their own storage key and format.
+
+`model_3d.json` carries the selected variant and stable deck ID, the deck mesh and flat context geometry. The two-sheet drawing uses matched A/B orthographic views on sheet 1 and the selected circulation plan and section on sheet 2. The K1 exchange runs against the fixed classroom fixture and reports `square.event_overlap_m2` in `m2`. An edited project changes its drawing and selected scene.
+
+The selected scene includes `project_schema`. Both atlas pages identify the source project schema and the selected alternative. Sheet 2 also identifies the selected deck by its stable ID.

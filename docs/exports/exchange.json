@@ -1,0 +1,13 @@
+{
+  "producer_type": "14",
+  "quantities": [
+    {
+      "key": "square.event_overlap_m2",
+      "source": "CRP445 Type 14 K1 classroom assumption",
+      "unit": "m2",
+      "value": 144
+    }
+  ],
+  "scenario": "K1",
+  "schema": "crp445.studio-exchange/2"
+}

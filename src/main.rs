@@ -1,12 +1,12 @@
 use axum::{
     Json, Router,
-    extract::DefaultBodyLimit,
+    extract::{DefaultBodyLimit, Path},
     http::{StatusCode, header},
     response::{Html, IntoResponse, Response},
     routing::{get, post},
 };
 use crp445_studio_starter::{
-    Project, Review, import_project, locale, print, review, scene3d, square,
+    Project, Review, import_project, locale, print, review, scene3d, square, square_project,
 };
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -64,21 +64,8 @@ fn square_drawing(
         review,
         mesh,
         section,
-        trees: [[8.0, 7.0], [60.0, 39.0]],
-        seats: [
-            square::Band {
-                x_m: 10.0,
-                y_m: 15.0,
-                width_m: 4.0,
-                depth_m: 1.0,
-            },
-            square::Band {
-                x_m: 55.0,
-                y_m: 33.0,
-                width_m: 4.0,
-                depth_m: 1.0,
-            },
-        ],
+        trees: square::TREES,
+        seats: square::SEATS,
     })
 }
 
@@ -129,6 +116,45 @@ async fn square_study(Json(request): Json<SquareStudyRequest>) -> Response {
 
 fn refused(message: &'static str) -> Response {
     (StatusCode::UNPROCESSABLE_ENTITY, message).into_response()
+}
+
+async fn exchange_type14() -> Response {
+    match square_project::k1_exchange() {
+        Ok(data) => Json(data).into_response(),
+        Err(_) => refused("K1 fixture could not be evaluated."),
+    }
+}
+
+async fn portable_type14(
+    Path(kind): Path<String>,
+    Json(project): Json<square_project::Project>,
+) -> Response {
+    let study = match project.evaluate() {
+        Ok(study) => study,
+        Err(error) => return refused(error),
+    };
+    match kind.as_str() {
+        "project" => Json(project).into_response(),
+        "scene" => match study.scene() {
+            Ok(scene) => Json(scene).into_response(),
+            Err(error) => refused(error),
+        },
+        "drawing" => match print::type14::export(&study) {
+            Ok(bytes) => (
+                [
+                    (header::CONTENT_TYPE, "application/pdf"),
+                    (
+                        header::CONTENT_DISPOSITION,
+                        "attachment; filename=drawing.pdf",
+                    ),
+                ],
+                bytes,
+            )
+                .into_response(),
+            Err(error) => refused(error),
+        },
+        _ => StatusCode::NOT_FOUND.into_response(),
+    }
 }
 
 async fn render(Json(request): Json<RenderRequest>) -> Response {
@@ -203,6 +229,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         )
         .route("/api/type14", post(square_edit))
         .route("/api/type14/study", post(square_study))
+        .route("/api/type14/exchange", get(exchange_type14))
+        .route("/api/type14/portable/{kind}", post(portable_type14))
         .route("/api/render", post(render))
         .route(
             "/api/feasibility",

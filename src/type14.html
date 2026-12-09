@@ -61,6 +61,14 @@ th,td {padding:.5rem;text-align:left;border-bottom:1px solid #9cb8a6}
 <button id="freeze" type="button" disabled>İnceleme noktasını dondur</button>
 <button id="restore" type="button" disabled>İnceleme noktasını geri yükle</button>
 <p id="carry-status" role="status"></p>
+<div>
+<button id="save-project" type="button">Proje JSON kaydet</button>
+<label>Proje JSON aç<input id="open-project" type="file" accept=".json,application/json"></label>
+<button id="save-scene" type="button">Seçili XYZ indir</button>
+<button id="save-drawing" type="button">A3 çizim indir</button>
+<button id="save-exchange" type="button">K1 değişim JSON indir</button>
+</div>
+<p id="portable-status" role="status"></p>
 </section>
 <script>
 const initial={x_m:24,y_m:19,width_m:24,depth_m:10,height_m:.15}, states=[{...initial},{...initial,y_m:27}], bands=[{x_m:0,y_m:21,width_m:72,depth_m:6},{x_m:0,y_m:21,width_m:72,depth_m:6}], history=[null,null],site={width_m:72,depth_m:48}; let active=0,busy=false;
@@ -312,6 +320,8 @@ function lockStudy(locked) {
     el('apply').disabled = el('a').disabled = el('b').disabled = locked;
     el('freeze').disabled = locked || !study?.comparison.can_freeze;
     el('restore').disabled = locked || !checkpoint;
+    for (const id of ['open-project','save-project','save-exchange']) el(id).disabled = locked || !study;
+    for (const id of ['save-scene','save-drawing']) el(id).disabled = locked || !study?.comparison.can_freeze;
 }
 
 function applyStudy(next, result, index) {
@@ -365,6 +375,81 @@ for (const [id,index] of [['a',0],['b',1]]) {
         drawSelection();
     };
 }
+function portableProject() {
+    return {
+        schema:'crp445.studio.14/1', units:'m',
+        site:{...site, id:'K1', source:'CRP445 Type 14 K1 classroom assumption', datum_m:0},
+        variants:placements().map((placement, i) => ({
+            id:i ? 'B' : 'A', object_id:i ? 'event-b' : 'event-a', placement
+        })),
+        selected_variant:active ? 'B' : 'A',
+        view:{...orbit}
+    };
+}
+
+async function portableRequest(kind, project) {
+    const response = kind === 'exchange' ? await fetch('/api/type14/exchange') :
+        await fetch('/api/type14/portable/' + kind, {
+            method:'POST', headers:{'Content-Type':'application/json'},
+            body:JSON.stringify(project)
+        });
+    if (!response.ok) throw Error(await response.text());
+    return response;
+}
+
+function download(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+for (const [id, kind, filename] of [
+    ['save-project','project','project.json'],
+    ['save-scene','scene','model_3d.json'],
+    ['save-drawing','drawing','drawing.pdf'],
+    ['save-exchange','exchange','exchange.json']
+]) {
+    el(id).onclick = async () => {
+        if (busy || !study) return;
+        lockStudy(true);
+        try {
+            const response = await portableRequest(kind, portableProject());
+            download(await response.blob(), filename);
+            el('portable-status').textContent = filename + ' indirildi.';
+        } catch (error) {
+            el('portable-status').textContent = 'İndirme başarısız. ' + error.message;
+        } finally {
+            lockStudy(false);
+        }
+    };
+}
+
+el('open-project').onchange = async event => {
+    const file = event.target.files[0];
+    if (!file || busy) return;
+    lockStudy(true);
+    try {
+        if (file.size > 64 * 1024) throw Error('Dosya 64 KB sınırını aşıyor.');
+        const response = await portableRequest('project', JSON.parse(await file.text()));
+        const project = await response.json();
+        const next = project.variants.map(variant => variant.placement);
+        const result = await requestStudy(next);
+        orbit.azimuth = project.view.azimuth;
+        orbit.elevation = project.view.elevation;
+        history.fill(null);
+        applyStudy(next, result, project.selected_variant === 'B' ? 1 : 0);
+        el('portable-status').textContent = 'Proje açıldı · ' + selection();
+    } catch (error) {
+        el('portable-status').textContent = 'Proje reddedildi. Açık çalışma korundu. ' + error.message;
+    } finally {
+        event.target.value = '';
+        lockStudy(false);
+    }
+};
+
 el('freeze').onclick = () => {
     if (busy || !study?.comparison.can_freeze) return;
     const snapshot = {placements:placements(), active, camera:{...orbit}};

@@ -50,6 +50,26 @@ pub struct Site {
     pub depth_m: f64,
 }
 
+pub const TEACHING_SITE: Site = Site {
+    width_m: 72.0,
+    depth_m: 48.0,
+};
+pub const TREES: [[f64; 2]; 2] = [[8.0, 7.0], [60.0, 39.0]];
+pub const SEATS: [Band; 2] = [
+    Band {
+        x_m: 10.0,
+        y_m: 15.0,
+        width_m: 4.0,
+        depth_m: 1.0,
+    },
+    Band {
+        x_m: 55.0,
+        y_m: 33.0,
+        width_m: 4.0,
+        depth_m: 1.0,
+    },
+];
+
 #[derive(Clone, Debug, PartialEq)]
 pub struct DeckState {
     pub id: String,

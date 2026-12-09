@@ -610,9 +610,16 @@ fn technical_page(project: &Project, active: usize) -> Result<Content, &'static 
     Ok(c)
 }
 
+pub mod type14;
+
 pub fn export(project: &Project, active: usize, azimuth: f64) -> Result<Vec<u8>, &'static str> {
-    let first = compare_page(project, active, azimuth)?;
-    let second = technical_page(project, active)?;
+    finish_atlas(
+        compare_page(project, active, azimuth)?,
+        technical_page(project, active)?,
+    )
+}
+
+fn finish_atlas(first: Content, second: Content) -> Result<Vec<u8>, &'static str> {
     let mut pdf = Pdf::new();
     let r = Ref::new;
     pdf.catalog(r(1)).pages(r(2));

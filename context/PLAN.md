@@ -1,6 +1,6 @@
 # Phase plan
 
-Current phase: **P07**, started at the user's request. Current prompt: [P07_instruments.md](../prompts/P07_instruments.md). Earlier partner reviews, site verification and independent measurement remain open.
+Current phase: **P08**, started at the user's request. Current prompt: [P08_exchange.md](../prompts/P08_exchange.md). Earlier partner reviews, site verification and independent measurement remain open.
 P00 authorship commit: 0b79537d1ebbba26b19aeea4de36c9c3addaec65. P00 documents created from the pair's approved interview.
 
 The team designing a temporary exhibition for Anıtkabir Ceremonial Plaza compares a center and an edge placement of the same deck, preferring the one that occupies less of the walking band between two entrances.
@@ -16,7 +16,7 @@ The team designing a temporary exhibition for Anıtkabir Ceremonial Plaza compar
 | P05 | [prompts/P05_editor.md](../prompts/P05_editor.md) | Browser checks passed; pair reports review complete |
 | P06 | [prompts/P06_drawing.md](../prompts/P06_drawing.md) | Teaching drawings, live K1 and A3 print checks passed; partner review pending |
 | P07 | [prompts/P07_instruments.md](../prompts/P07_instruments.md) | Edit, check, comparison and checkpoint verified; navigator and partner review pending |
-| P08 | [prompts/P08_exchange.md](../prompts/P08_exchange.md) | NOT_RUN |
+| P08 | [prompts/P08_exchange.md](../prompts/P08_exchange.md) | Project round-trip and Rust exports verified; partner review pending |
 | P09 | [prompts/P09_signature.md](../prompts/P09_signature.md) | NOT_RUN |
 | P10 | [prompts/P10_harden.md](../prompts/P10_harden.md) | NOT_RUN |
 | P11 | [prompts/P11_coldstart.md](../prompts/P11_coldstart.md) | NOT_RUN |
@@ -64,3 +64,7 @@ At each gate record actual commands and evidence. Update the next prompt only af
 ## P07 progress
 
 - Rust checks the matched central and edge placements and their freeze eligibility. The browser checkpoint restores both alternatives, selection and camera after reload. The teaching recommendation is recorded in [DECISION.md](../docs/DECISION.md). See [P07 evidence](../docs/evidence/P07_review.md).
+
+## P08 progress
+
+- Portable Type 14 project, selected XYZ, K1 exchange and two-sheet A3 atlas produced and checked. Browser verified atomic refusal and the agreed invalid-width save/reopen scenario. See [P08 evidence](../docs/evidence/P08_roundtrip.md).

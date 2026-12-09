@@ -1,0 +1,56 @@
+{
+  "schema": "crp445.studio.14/1",
+  "units": "m",
+  "site": {
+    "id": "K1",
+    "source": "CRP445 Type 14 K1 classroom assumption",
+    "width_m": 72,
+    "depth_m": 48,
+    "datum_m": 0
+  },
+  "variants": [
+    {
+      "id": "A",
+      "object_id": "event-a",
+      "placement": {
+        "deck": {
+          "x_m": 24,
+          "y_m": 19,
+          "width_m": 24,
+          "depth_m": 10,
+          "height_m": 0.15
+        },
+        "band": {
+          "x_m": 0,
+          "y_m": 21,
+          "width_m": 72,
+          "depth_m": 6
+        }
+      }
+    },
+    {
+      "id": "B",
+      "object_id": "event-b",
+      "placement": {
+        "deck": {
+          "x_m": 24,
+          "y_m": 27,
+          "width_m": 24,
+          "depth_m": 10,
+          "height_m": 0.15
+        },
+        "band": {
+          "x_m": 0,
+          "y_m": 21,
+          "width_m": 72,
+          "depth_m": 6
+        }
+      }
+    }
+  ],
+  "selected_variant": "A",
+  "view": {
+    "azimuth": -35,
+    "elevation": 35
+  }
+}
