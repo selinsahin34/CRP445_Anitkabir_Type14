@@ -172,13 +172,7 @@ pub fn k1_exchange() -> Result<Value, square::EditError> {
         height_m: 0.15,
     };
     let candidate = deck;
-    let band = Band {
-        x_m: 0.0,
-        y_m: 21.0,
-        width_m: 72.0,
-        depth_m: 6.0,
-    };
-    let measurement = square::apply_deck(&mut deck, candidate, band)?;
+    let measurement = square::apply_deck(&mut deck, candidate, square::K1_BAND)?;
     Ok(
         json!({"schema":"crp445.studio-exchange/2","producer_type":"14","scenario":"K1",
         "quantities":[{"key":"square.event_overlap_m2","unit":"m2",

@@ -91,6 +91,13 @@ struct SquareStudyRequest {
 struct SquareStudyReply {
     drawings: [SquareReply; 2],
     comparison: square::PlacementComparison,
+    existing: SquareExisting,
+}
+
+#[derive(Serialize)]
+struct SquareExisting {
+    site: square::Site,
+    band: square::Band,
 }
 
 async fn square_study(Json(request): Json<SquareStudyRequest>) -> Response {
@@ -110,6 +117,10 @@ async fn square_study(Json(request): Json<SquareStudyRequest>) -> Response {
     Json(SquareStudyReply {
         drawings: [a_drawing, b_drawing],
         comparison,
+        existing: SquareExisting {
+            site: square::TEACHING_SITE,
+            band: square::K1_BAND,
+        },
     })
     .into_response()
 }

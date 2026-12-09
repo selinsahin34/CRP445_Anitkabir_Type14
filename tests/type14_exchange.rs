@@ -70,3 +70,15 @@ fn accepted_exports_follow_selection_and_drafts_do_not_export() {
         144.0
     );
 }
+
+#[test]
+fn fabricated_faces_and_unsupported_geometry_are_rejected() {
+    let mut forged = teaching_project();
+    forged["variants"][0]["placement"]["deck"]["faces"] = json!([[0, 1, 99]]);
+    assert!(serde_json::from_value::<square_project::Project>(forged).is_err());
+
+    let mut flat = teaching_project();
+    flat["variants"][0]["placement"]["deck"]["height_m"] = json!(0);
+    let project: square_project::Project = serde_json::from_value(flat).unwrap();
+    assert!(project.evaluate().is_err());
+}

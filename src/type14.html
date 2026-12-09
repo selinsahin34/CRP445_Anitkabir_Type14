@@ -3,7 +3,7 @@
 <style>body{font:16px system-ui;margin:2rem auto;max-width:1000px;padding:0 1rem;color:#173b35;background:#f3f6f2}fieldset{border:1px solid #9cb8a6;border-radius:8px}label{display:inline-grid;margin:.4rem;gap:.3rem}input{width:7rem;padding:.4rem}button{padding:.6rem;margin:.3rem}svg{width:100%;max-height:430px;background:#fff;border:1px solid #9cb8a6}#status{padding:.8rem;background:#e6efe9}small{color:#52635b}.comparison {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1rem}
 .comparison figure {margin:0}
 .comparison svg {aspect-ratio:1;max-height:none}
-.orbit-preview {margin-block:1.5rem}
+.orbit-preview,#existing {margin-block:1.5rem}
 .studio-nav {display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0}
 .studio-nav a {color:inherit}
 table {border-collapse:collapse;width:100%}
@@ -12,7 +12,7 @@ th,td {padding:.5rem;text-align:left;border-bottom:1px solid #9cb8a6}
 @page {size:A3 landscape;margin:12mm}
 @media print {
   body {margin:0;max-width:none;padding:0;background:#fff;print-color-adjust:exact}
-  form,button,#which,.orbit-preview,.studio-nav,#carry {display:none}
+  form,button,#which,.orbit-preview,.studio-nav,#carry,#existing {display:none}
   h1,h2 {margin:.3rem 0}
   .comparison {grid-template-columns:1fr 1fr}
   .comparison svg {display:block;width:auto;height:140mm;margin:auto}
@@ -33,6 +33,12 @@ th,td {padding:.5rem;text-align:left;border-bottom:1px solid #9cb8a6}
 <h2>Dolaşım planı</h2>
 <p><small>Mavi: yaya şeridi. Yeşil: platform. Kahverengi: oturma. Daire: ağaç. Tarama: çakışma. A–A′: şerit orta çizgisi. +X sağa, +Y aşağı. Coğrafi kuzey doğrulanmadı.</small></p>
 <svg id="plan" viewBox="-6 -6 85 64" role="img" aria-label="Ölçülü dolaşım planı"></svg>
+<details id="existing">
+<summary>Existing · platformsuz başlangıç</summary>
+<p id="existing-status"></p>
+<p><small>K1 ders şeması. Girişler, yaya şeridi, ağaçlar ve oturma yerleri temsilidir.</small></p>
+<svg id="existing-plan" viewBox="-6 -6 85 64" role="img" aria-label="Platformsuz K1 dolaşım planı"></svg>
+</details>
 <section class="orbit-preview"><h2>Ders örneği — Ortografik 3B görünüm</h2>
 <div aria-label="Kamera ayarları">
 <button id="orbit-left" type="button">Sola döndür</button><button id="orbit-right" type="button">Sağa döndür</button>
@@ -69,6 +75,7 @@ th,td {padding:.5rem;text-align:left;border-bottom:1px solid #9cb8a6}
 <button id="save-exchange" type="button">K1 değişim JSON indir</button>
 </div>
 <p id="portable-status" role="status"></p>
+<p id="drawing-status" role="status" hidden></p>
 </section>
 <script>
 const initial={x_m:24,y_m:19,width_m:24,depth_m:10,height_m:.15}, states=[{...initial},{...initial,y_m:27}], bands=[{x_m:0,y_m:21,width_m:72,depth_m:6},{x_m:0,y_m:21,width_m:72,depth_m:6}], history=[null,null],site={width_m:72,depth_m:48}; let active=0,busy=false;
@@ -86,48 +93,42 @@ const metres = value => value.toFixed(2);
 const variant = index => index ? 'B · event-b' : 'A · event-a';
 const selection = () => variant(active);
 
-function drawPlan({mesh, section, review, trees, seats}) {
-    const [start, right, opposite] = mesh.vertices;
-    const band = bands[active];
+function drawPlan({mesh, section, review, trees, seats}, {
+    svg = el('plan'), name = selection(), band = bands[active], base = site
+} = {}) {
     const rect = (x, y, width, depth, fill) =>
-
         `<rect x="${x}" y="${y}" width="${width}" height="${depth}" fill="${fill}"/>`;
-    const overlap = review.measurement.intersection;
-    el('plan').innerHTML = `
-
-        <defs><pattern id="hatch" width="1" height="1" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-
-        <line y2="1" stroke="#b92020" stroke-width=".4"/></pattern></defs>
-
-        ${rect(0, 0, site.width_m, site.depth_m, '#e8eee7')}
-
+    const deck = mesh ? (() => {
+        const [start, right, opposite] = mesh.vertices;
+        return rect(start.x_m, start.y_m, right.x_m - start.x_m, opposite.y_m - start.y_m, '#5b9372');
+    })() : '';
+    const overlap = review?.measurement.intersection;
+    const trace = section ? line(0, section.y_m, base.width_m, section.y_m, 'stroke-dasharray="1.2 .8"') +
+        label(-4, section.y_m - 1, 'A') + label(base.width_m + 1, section.y_m - 1, 'A′') : '';
+    svg.innerHTML = `
+        ${overlap ? '<defs><pattern id="hatch" width="1" height="1" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line y2="1" stroke="#b92020" stroke-width=".4"/></pattern></defs>' : ''}
+        ${rect(0, 0, base.width_m, base.depth_m, '#e8eee7')}
         ${rect(band.x_m, band.y_m, band.width_m, band.depth_m, '#aacbdc')}
-
         ${trees.map(([x,y]) => `<circle cx="${x}" cy="${y}" r="1.3" fill="#658b60"/>`).join('')}
-
         ${seats.map(s => rect(s.x_m, s.y_m, s.width_m, s.depth_m, '#79543c')).join('')}
-
-        ${rect(start.x_m, start.y_m, right.x_m - start.x_m, opposite.y_m - start.y_m, '#5b9372')}
-
+        ${deck}
         ${overlap ? rect(overlap.x_m, overlap.y_m, overlap.width_m, overlap.depth_m, 'url(#hatch)') : ''}
-
-        ${line(0, section.y_m, site.width_m, section.y_m, 'stroke-dasharray="1.2 .8"')}
-
-        ${label(-4, section.y_m - 1, 'A')}
-
-        ${label(site.width_m + 1, section.y_m - 1, 'A′')}
+        ${trace}
         ${label(0, band.y_m - 1, 'Giriş 1')}
         ${label(62, band.y_m - 1, 'Giriş 2')}
-
-        ${label(0, -2, selection() + ' · 72 × 48 m')}
-
+        ${label(0, -2, `${name} · ${base.width_m} × ${base.depth_m} m`)}
         ${line(0, 52, 10, 52)}${line(0, 51, 0, 53)}${line(10, 51, 10, 53)}
-
         ${label(12, 53, '10 m')}
-
         ${label(62, 53, '+X →')}
-
         ${label(62, 56, '+Y ↓')}`;
+}
+
+function drawExisting() {
+    const {site:base, band} = study.existing;
+    const {trees, seats} = study.drawings[0];
+    drawPlan({trees, seats}, {svg:el('existing-plan'), name:'Existing', band, base});
+    el('existing-status').textContent =
+        `Platform alanı: 0.00 m² · Çakışma: 0.00 m² · Yaya şeridi: Y = ${band.y_m}–${band.y_m + band.depth_m} m`;
 }
 
 function drawOrbit({mesh, review, trees, seats}, svg = el('volume'), index = active) {
@@ -249,6 +250,7 @@ function updateOrbit(azimuth, elevation) {
     orbit.elevation = Math.min(85, Math.max(10, orbit.elevation + elevation));
     if (drawing) drawOrbit(drawing);
     drawComparison();
+    updateDrawingStatus();
 }
 el('orbit-left').onclick = () => updateOrbit(-15, 0);
 el('orbit-right').onclick = () => updateOrbit(15, 0);
@@ -258,9 +260,21 @@ el('orbit-down').onclick = () => updateOrbit(0, -10);
 const checkpointKey = 'crp445.type14.p07-checkpoint/1';
 let study;
 let checkpoint;
+let lastDrawing;
+let lockedFocus;
+
+class RequestUnavailable extends Error {}
+
+async function request(url, options) {
+    try {
+        return await fetch(url, {...options, signal:AbortSignal.timeout(10000)});
+    } catch {
+        throw new RequestUnavailable('Yerel sunucuya ulaşılamadı. Sunucu açıldığında yeniden deneyin.');
+    }
+}
 
 async function requestStudy(placements) {
-    const response = await fetch('/api/type14/study', {
+    const response = await request('/api/type14/study', {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({placements, site})
@@ -316,12 +330,19 @@ function drawSelection() {
 }
 
 function lockStudy(locked) {
+    if (locked) lockedFocus = document.activeElement;
     busy = locked;
     el('apply').disabled = el('a').disabled = el('b').disabled = locked;
     el('freeze').disabled = locked || !study?.comparison.can_freeze;
     el('restore').disabled = locked || !checkpoint;
     for (const id of ['open-project','save-project','save-exchange']) el(id).disabled = locked || !study;
     for (const id of ['save-scene','save-drawing']) el(id).disabled = locked || !study?.comparison.can_freeze;
+    if (!locked) {
+        if (document.activeElement === document.body && lockedFocus?.isConnected && !lockedFocus.disabled) {
+            lockedFocus.focus({preventScroll:true});
+        }
+        lockedFocus = null;
+    }
 }
 
 function applyStudy(next, result, index) {
@@ -330,9 +351,11 @@ function applyStudy(next, result, index) {
         bands[i] = band;
     });
     study = result;
+    drawExisting();
     active = index;
     drawSelection();
     drawComparison();
+    updateDrawingStatus();
 }
 
 async function evaluate(candidate, band, save = false) {
@@ -348,8 +371,10 @@ async function evaluate(candidate, band, save = false) {
         applyStudy(next, result, index);
         return true;
     } catch (error) {
-        draw(states[active]);
-        el('status').textContent = 'Girdi reddedildi. Önceki platform korundu. ' + error.message;
+        const unavailable = error instanceof RequestUnavailable;
+        if (!unavailable || !save) draw(states[active]);
+        const message = unavailable ? 'Düzenleme uygulanmadı.' : 'Girdi reddedildi.';
+        el('status').textContent = message + ' Önceki platform korundu. ' + error.message;
         return false;
     } finally {
         lockStudy(false);
@@ -373,6 +398,7 @@ for (const [id,index] of [['a',0],['b',1]]) {
         if (busy) return;
         active = index;
         drawSelection();
+        updateDrawingStatus();
     };
 }
 function portableProject() {
@@ -387,9 +413,18 @@ function portableProject() {
     };
 }
 
+function updateDrawingStatus() {
+    if (!lastDrawing) return;
+    const status = el('drawing-status');
+    status.hidden = false;
+    status.textContent = JSON.stringify(portableProject()) === lastDrawing ?
+        'Son A3 çizimi güncel projeyle eşleşiyor.' :
+        'Son A3 çizimi önceki bir duruma ait. Güncel çizimi yeniden indirin.';
+}
+
 async function portableRequest(kind, project) {
-    const response = kind === 'exchange' ? await fetch('/api/type14/exchange') :
-        await fetch('/api/type14/portable/' + kind, {
+    const response = kind === 'exchange' ? await request('/api/type14/exchange') :
+        await request('/api/type14/portable/' + kind, {
             method:'POST', headers:{'Content-Type':'application/json'},
             body:JSON.stringify(project)
         });
@@ -416,8 +451,13 @@ for (const [id, kind, filename] of [
         if (busy || !study) return;
         lockStudy(true);
         try {
-            const response = await portableRequest(kind, portableProject());
+            const project = portableProject();
+            const response = await portableRequest(kind, project);
             download(await response.blob(), filename);
+            if (kind === 'drawing') {
+                lastDrawing = JSON.stringify(project);
+                updateDrawingStatus();
+            }
             el('portable-status').textContent = filename + ' indirildi.';
         } catch (error) {
             el('portable-status').textContent = 'İndirme başarısız. ' + error.message;

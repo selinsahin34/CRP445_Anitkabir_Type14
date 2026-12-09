@@ -18,6 +18,7 @@ pub struct DeckMesh {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
 pub struct Deck {
     pub x_m: f64,
     pub y_m: f64,
@@ -27,6 +28,7 @@ pub struct Deck {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
 pub struct Band {
     pub x_m: f64,
     pub y_m: f64,
@@ -44,7 +46,7 @@ pub struct Measurement {
     pub intersection: Option<Band>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Deserialize, Serialize)]
 pub struct Site {
     pub width_m: f64,
     pub depth_m: f64,
@@ -53,6 +55,12 @@ pub struct Site {
 pub const TEACHING_SITE: Site = Site {
     width_m: 72.0,
     depth_m: 48.0,
+};
+pub const K1_BAND: Band = Band {
+    x_m: 0.0,
+    y_m: 21.0,
+    width_m: TEACHING_SITE.width_m,
+    depth_m: 6.0,
 };
 pub const TREES: [[f64; 2]; 2] = [[8.0, 7.0], [60.0, 39.0]];
 pub const SEATS: [Band; 2] = [
