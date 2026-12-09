@@ -59,4 +59,4 @@ Seçilen geçiş için ekibin saha ölçümleri aşağıda kayıtlıdır. K1’d
 | Basamak yüksekliği | **15 cm** — Ekibin bildirdiği saha ölçümü. |
 | Baş mesafesi | **Üstü açık** — Ekibin bildirdiği saha gözlemi. |
 
-Selin Şahin ve Asude K. Çoban ölçümleri Anıtkabir’de metre ve profesyonel ölçüm aletleriyle yaptıklarını ve **13,93 m**’nin geçişin en dar net açıklığı olduğunu teyit etti. Ölçüm föyü ve nokta krokisi henüz eklenmedi.
+Selin Şahin ve Asude K. Çoban ölçümleri Anıtkabir’de metre ve profesyonel ölçüm aletleriyle yaptıklarını ve **13,93 m**’nin geçişin en dar net açıklığı olduğunu teyit etti. Beş kontrolün tamamı ölçüm föyünde ve şematik krokide gösteriliyor. [Saha ölçüm föyü](docs/evidence/P13_olcum_foyu.md)
