@@ -45,13 +45,13 @@ The course package stays alongside this repository. Keep the repository-local re
 
 Christopher S. Wilson’ın tezindeki Şekil 1.25, Ankara Belediyesi kaynaklı inşa edilmiş yerleşim planını belgeliyor. TBMM yayını Aslanlı Yol’dan meydana geçiş için beş basamak bildiriyor. Komutanlık ise meydanın dört kenarını tarif ediyor. Bu tarifler belirli geçiş noktasında aynı basamak dizisini doğrulamaya yetmiyor. [ODTÜ, Şekil 1.25](https://open.metu.edu.tr/bitstream/handle/11511/17194/index.pdf#page=46) · [TBMM, s. 89](https://cdn.tbmm.gov.tr/TbmmWeb/Yayinlar/Dosya/58493e53-e3ba-4590-9093-9414c81c7e63.pdf#page=89)
 
-Seçilen geçişte **net geçiş genişliği, rıht yüksekliği, boyuna eğim, enine eğim ve baş mesafesi** için doğrulanmış ölçü bulunamadı. Bu değerler için güncel, kotlu ve ölçülendirilmiş plan/kesit veya nokta bazında saha ölçümü gerekiyor. K1’deki **6 m** yaya şeridi ders girdisidir. [Engelsiz Anıtkabir](https://www.anitkabir.tsk.tr/06_hizmetlerimiz/engelsiz_anitkabir.html)
+Seçilen geçiş için ekibin saha ölçümleri aşağıda kayıtlıdır. K1’deki **6 m** yaya şeridi ders girdisidir.
 
 ### Aslanlı Yol–Tören Meydanı bağlantısı için ekip notları
 
 | Kontrol | Ekibin bildirdiği değer ve dayanak |
 | --- | --- |
-| Tek enine ölçüm | Görsel 1’de **13,93 m**. En dar net geçiş genişliği açık. |
+| En dar net geçiş genişliği | **13,93 m** — Selin Şahin ve Asude K. Çoban’ın bildirdiği saha ölçümü. |
 | Boyuna yükseklik profili | Google Earth Pro’da **347 m** boyunca **904–905 m** kot aralığı, Görsel 2. |
 | Enine yükseklik profili | Google Earth Pro’da **112 m** boyunca **902–905 m** kot aralığı, Görsel 3. |
 | Geçişte boyuna eğim | **%1** — Ekibin bildirdiği saha ölçümü. |
@@ -59,4 +59,4 @@ Seçilen geçişte **net geçiş genişliği, rıht yüksekliği, boyuna eğim, 
 | Basamak yüksekliği | **15 cm** — Ekibin bildirdiği saha ölçümü. |
 | Baş mesafesi | **Üstü açık** — Ekibin bildirdiği saha gözlemi. |
 
-Ekip ölçümleri Anıtkabir’de metre ve profesyonel ölçüm aletleriyle yaptığını bildirdi. Ölçüm föyü ve nokta krokisi henüz eklenmedi. **13,93 m** için tek kesit bildirildi. Bu kesitin en dar nokta olduğu henüz belgelenmedi.
+Selin Şahin ve Asude K. Çoban ölçümleri Anıtkabir’de metre ve profesyonel ölçüm aletleriyle yaptıklarını ve **13,93 m**’nin geçişin en dar net açıklığı olduğunu teyit etti. Ölçüm föyü ve nokta krokisi henüz eklenmedi.
