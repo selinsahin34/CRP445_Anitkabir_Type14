@@ -5,7 +5,7 @@
       "key": "square.event_overlap_m2",
       "source": "CRP445 Type 14 K1 classroom assumption",
       "unit": "m2",
-      "value": 144
+      "value": 144.0
     }
   ],
   "scenario": "K1",

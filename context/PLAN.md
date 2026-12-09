@@ -1,6 +1,6 @@
 # Phase plan
 
-Current phase: **P12**, classroom review recorded. Current prompt: [P12_audit.md](../prompts/P12_audit.md). Real-site release is blocked.
+Current phase: **P13**, classroom package prepared. Current prompt: [P13_package.md](../prompts/P13_package.md). Structure and drawing preflight passed. Real-site release is blocked.
 P00 authorship commit: 0b79537d1ebbba26b19aeea4de36c9c3addaec65. P00 documents created from the pair's approved interview.
 
 The team designing a temporary exhibition for Anıtkabir Ceremonial Plaza compares a center and an edge placement of the same deck, preferring the one that occupies less of the walking band between two entrances.
@@ -21,7 +21,7 @@ The team designing a temporary exhibition for Anıtkabir Ceremonial Plaza compar
 | P10 | [prompts/P10_harden.md](../prompts/P10_harden.md) | Four Cargo gates, release browser probes and all six captures verified; partner review pending |
 | P11 | [prompts/P11_coldstart.md](../prompts/P11_coldstart.md) | Technical checks PASS; partner repeat and 40 mm physical measurement reported |
 | P12 | [prompts/P12_audit.md](../prompts/P12_audit.md) | Technical audit passed; Asude K. Çoban selected cases and reported review sufficient; real-site release BLOCKED |
-| P13 | [prompts/P13_package.md](../prompts/P13_package.md) | NOT_RUN |
+| P13 | [prompts/P13_package.md](../prompts/P13_package.md) | Board and B package verified structurally; official release BLOCKED by unresolved site assumptions |
 
 At each gate record actual commands and evidence. Update the next prompt only after peer review. P09 may be explicitly SKIPPED.
 
