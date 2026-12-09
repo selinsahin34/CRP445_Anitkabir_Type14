@@ -1,0 +1,74 @@
+{
+  "schema": "crp445.site/3",
+  "type": "14",
+  "mode": "measured",
+  "site_id": "ANK-ANITKABIR-TOREN",
+  "scope": "Classroom comparison of a temporary event deck at the center or edge of Anıtkabir Ceremonial Plaza and its overlap with a proposed walking band.",
+  "coordinates": {
+    "mode": "local_metric",
+    "units": "m",
+    "origin": "pending: exact local origin and control point are not registered",
+    "axes": "Proposed X along the long plaza side and Y along the short side; axis directions and north are pending.",
+    "vertical_datum": "Proposed local Z=0 m at plaza paving under the deck; absolute elevation and slope pending.",
+    "north_deg": null,
+    "source_crs": "pending: map reference and CRS have not been verified",
+    "horizontal_reference": "Approximate map point 39.924989 N, 32.836864 E; not surveyed control.",
+    "to_local_metres": "pending: no reproducible transformation or registered base",
+    "geographic_north_deg": null
+  },
+  "sources": [
+    {
+      "id": "plaza-dimensions",
+      "kind": "reference",
+      "origin": "Anıtkabir Komutanlığı, Anıt Blok Hakkında: https://www.anitkabir.tsk.tr/02_insaasi/anit_blok_hakkinda.html",
+      "permission": "pending: reuse rights and site access permission have not been verified",
+      "observed_on": "2026-12-09",
+      "path": "pending",
+      "sha256": "pending"
+    }
+  ],
+  "calibration": [
+    {
+      "role": "anchor",
+      "source_id": "plaza-dimensions",
+      "segment": "Published long side, proposed scale anchor",
+      "known_m": 129.0,
+      "model_m": null,
+      "max_error_m": null,
+      "tolerance_rationale": "pending: base and defensible tolerance not yet established"
+    },
+    {
+      "role": "independent",
+      "source_id": "plaza-dimensions",
+      "segment": "Published short side, proposed separate scale check",
+      "known_m": 84.25,
+      "model_m": null,
+      "max_error_m": null,
+      "tolerance_rationale": "pending: independent base measurement and defensible tolerance not yet established"
+    }
+  ],
+  "assumptions": [
+    {"status": "unknown", "release_critical": true, "statement": "Registered site base, scale control, coordinate transform and north remain pending."},
+    {"status": "unknown", "release_critical": true, "statement": "Public access, permission, rim step, grade, crossfall, route width and headroom remain pending."}
+  ],
+  "rule_register": [
+    {
+      "id": "public-route-01",
+      "site_id": "ANK-ANITKABIR-TOREN",
+      "state": "unresolved",
+      "release_critical": true,
+      "parameter": "Event deck and clear circulation route",
+      "jurisdiction": "Türkiye; site-specific competent authority and protected-site rules pending",
+      "scope": "Proposed temporary exhibition deck and selected pedestrian route",
+      "applicability": "pending: application of original regulation and protected-site provisions to this proposal has not been established",
+      "source_id": "pending",
+      "source_title": "Yaya Yolları ve Kaldırımların Tasarım Kuralları Hakkında Yönetmelik",
+      "source_url": "https://resmigazete.gov.tr/eskiler/2023/11/20231107-1.htm",
+      "clause": "Article 1, paragraphs 1-3; current consolidated text and site applicability pending",
+      "edition_or_effective_on": "2023-11-07",
+      "reviewed_on": "2026-12-09",
+      "value": null,
+      "unit": "pending"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6" generator="openstreetmap-cgimap 2.1.1 (3349388 spike-07.openstreetmap.org)" copyright="OpenStreetMap and contributors" attribution="http://www.openstreetmap.org/copyright" license="http://opendatacommons.org/licenses/odbl/1-0/">
+ <node id="4003443719" visible="true" version="3" changeset="37204972" timestamp="2016-02-14T14:20:54Z" user="kshuseyin" uid="300055" lat="39.9249110" lon="32.8363402"/>
+ <node id="4003443720" visible="true" version="3" changeset="37204972" timestamp="2016-02-14T14:20:54Z" user="kshuseyin" uid="300055" lat="39.9253587" lon="32.8370844"/>
+ <node id="4003443721" visible="true" version="3" changeset="37204972" timestamp="2016-02-14T14:20:54Z" user="kshuseyin" uid="300055" lat="39.9250130" lon="32.8374317"/>
+ <node id="4003443722" visible="true" version="3" changeset="37204972" timestamp="2016-02-14T14:20:54Z" user="kshuseyin" uid="300055" lat="39.9245778" lon="32.8366764"/>
+ <way id="397556876" visible="true" version="9" changeset="168887396" timestamp="2025-07-13T19:09:56Z" user="Tewuzij" uid="16194143">
+  <nd ref="4003443719"/>
+  <nd ref="4003443720"/>
+  <nd ref="4003443721"/>
+  <nd ref="4003443722"/>
+  <nd ref="4003443719"/>
+  <tag k="area:highway" v="footway"/>
+  <tag k="building:colour" v="beige"/>
+  <tag k="building:material" v="stone"/>
+  <tag k="height" v="0.25"/>
+  <tag k="roof:shape" v="flat"/>
+  <tag k="wikimedia_commons" v="Category:Ceremonial plaza of Anıtkabir"/>
+ </way>
+</osm>
