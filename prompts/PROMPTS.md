@@ -14,7 +14,7 @@
 | P09 | [P09_signature.md](P09_signature.md) | SKIPPED; core regression PASS |
 | P10 | [P10_harden.md](P10_harden.md) | Four Cargo gates, release browser probes and all six captures PASS; partner review pending |
 | P11 | [P11_coldstart.md](P11_coldstart.md) | Technical replay PASS; shared-computer partner repeat and 40 mm physical print measurement reported |
-| P12 | [P12_audit.md](P12_audit.md) | NOT_RUN |
+| P12 | [P12_audit.md](P12_audit.md) | Technical audit passed; classroom reviewer sign-off reported |
 | P13 | [prompts/P13_package.md](P13_package.md) | NOT_RUN |
 
 | Date | Phase | Driver and navigator | Tool/model | Command, result and evidence | Kept, rejected or deferred | Commit |
@@ -57,8 +57,14 @@ Before a phase, adapt its draft against docs/BRIEF.md and commit the pair's chan
 
 | 2026-12-09 | P11 | Codex clean-checkout replay | Codex | P10 commit 1d6a8a4. Isolated fetch recovered after registry block. Corrected the README entry to /type14. 21 tests, K1 and route edits, height, reopen and A3/XYZ checks PASS. [Evidence](../docs/evidence/P11_coldstart.md) | Independent partner and physical A3 measurement NOT_RUN. Site preflight BLOCKED. | Working tree |
 
+| 2026-12-09 | P12 | Codex technical pre-audit | Codex | 3.00 m² perturbation and zero-area edge verified. A/B selected PDF and XYZ dimensions matched. Malformed input and draft export refusal verified. [Audit](../docs/AUDIT.md) · [Evidence](../docs/evidence/P12_review.md) | Named reviewer NOT_RUN; real-site release BLOCKED. | Working tree |
+
 | 2026-12-09 | P11 | Other team member | Participant report in chat | The other team member reports repeating the P11 workflow. [Evidence](../docs/evidence/P11_coldstart.md) | Physical A3 measurement NOT_RUN. | Working tree |
 
 | 2026-12-09 | P11 | Other team member | Team report in chat | The team confirmed the other member completed the workflow on the shared computer and reported instructor approval for shared use. Codex rechecked the 40 mm digital PDF bar. [Evidence](../docs/evidence/P11_coldstart.md) | Physical A3 reading NOT_RUN. | Working tree |
 
 | 2026-12-09 | P11 | Team | Physical measurement reported in chat | PASS (team report): the 10 m bar on the printed technical A3 sheet measured 40 mm. [Evidence](../docs/evidence/P11_coldstart.md) | P11 checks complete; site preflight remains open. | Working tree |
+
+| 2026-12-09 | P12 | Codex browser audit after P11 | Codex | Live B route shift 30.00 m², invalid zero width refused, B section +0.33 m and revised overlap 84.00 m² matched selected XYZ and A3. A stayed fixed. [Evidence](../docs/evidence/P12_review.md) | Named review requested; real-site release BLOCKED. | Working tree |
+
+| 2026-12-09 | P12 | Asude K. Çoban selects cases; Codex executes | Participant report and live editor | Height +0.30 m matched the section, PDF and XYZ. Width −2 m rejected. Asude reported the review sufficient. [Audit](../docs/AUDIT.md) · [Evidence](../docs/evidence/P12_review.md) | Classroom review recorded. Real-site release BLOCKED. | Working tree |

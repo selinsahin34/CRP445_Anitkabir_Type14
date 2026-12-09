@@ -1,6 +1,6 @@
 # Phase plan
 
-Current phase: **P11**. The technical replay passed, and the team reported the partner repeat and a 40 mm physical measurement. Next prompt: [P12_audit.md](../prompts/P12_audit.md). Real-site release remains blocked.
+Current phase: **P12**, classroom review recorded. Current prompt: [P12_audit.md](../prompts/P12_audit.md). Real-site release is blocked.
 P00 authorship commit: 0b79537d1ebbba26b19aeea4de36c9c3addaec65. P00 documents created from the pair's approved interview.
 
 The team designing a temporary exhibition for Anıtkabir Ceremonial Plaza compares a center and an edge placement of the same deck, preferring the one that occupies less of the walking band between two entrances.
@@ -20,7 +20,7 @@ The team designing a temporary exhibition for Anıtkabir Ceremonial Plaza compar
 | P09 | [prompts/P09_signature.md](../prompts/P09_signature.md) | SKIPPED; core regression passed |
 | P10 | [prompts/P10_harden.md](../prompts/P10_harden.md) | Four Cargo gates, release browser probes and all six captures verified; partner review pending |
 | P11 | [prompts/P11_coldstart.md](../prompts/P11_coldstart.md) | Technical checks PASS; partner repeat and 40 mm physical measurement reported |
-| P12 | [prompts/P12_audit.md](../prompts/P12_audit.md) | NOT_RUN |
+| P12 | [prompts/P12_audit.md](../prompts/P12_audit.md) | Technical audit passed; Asude K. Çoban selected cases and reported review sufficient; real-site release BLOCKED |
 | P13 | [prompts/P13_package.md](../prompts/P13_package.md) | NOT_RUN |
 
 At each gate record actual commands and evidence. Update the next prompt only after peer review. P09 may be explicitly SKIPPED.
