@@ -7,7 +7,7 @@
 | P02 | [prompts/P02_plan.md](P02_plan.md) | In progress; site preflight BLOCKED |
 | P03 | [prompts/P03_tests.md](P03_tests.md) | Contract tests run; implementation and review pending |
 | P04 | [prompts/P04_geometry.md](P04_geometry.md) | Partial geometry implemented; remaining checks pending |
-| P05 | [prompts/P05_editor.md](P05_editor.md) | NOT_RUN |
+| P05 | [prompts/P05_editor.md](P05_editor.md) | In progress; browser checks NOT_RUN |
 | P06 | [prompts/P06_drawing.md](P06_drawing.md) | NOT_RUN |
 | P07 | [prompts/P07_instruments.md](P07_instruments.md) | NOT_RUN |
 | P08 | [prompts/P08_exchange.md](P08_exchange.md) | NOT_RUN |
@@ -26,3 +26,5 @@
 | 2026-12-09 | P04 | Assistant implements geometry; partner review pending | ChatGPT and Codex in VS Code | `cargo test --locked` PASS: 11 generic and 6 Type 14 tests. Type 14 endpoint checks PASS; browser interaction NOT_RUN. See docs/evidence/P04_geometry.md. | Full scene, section and visual UI verification pending | Not committed |
 
 Before a phase, adapt its draft against docs/BRIEF.md and commit the pair's changes. Append real run results. The example outputs in the course pack are reading aids.
+
+| 2026-12-09 | P05 | Assistant implements; partner review pending | Codex | cargo fmt --check and cargo test --locked PASS; HTTP K1 PASS; browser checks NOT_RUN. See docs/evidence/P05_editor.md. | Teaching edit retained; site and live UI verification pending | Uncommitted |

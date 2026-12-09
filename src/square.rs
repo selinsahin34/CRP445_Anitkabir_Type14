@@ -41,6 +41,7 @@ pub struct Measurement {
     pub threshold_m: f64,
     pub ground_m: f64,
     pub conflict: bool,
+    pub intersection: Option<Band>,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Deserialize)]
@@ -131,6 +132,12 @@ pub fn apply_deck(
         threshold_m: p[4].z_m,
         ground_m: p[0].z_m,
         conflict: overlap_x > 0.0 && overlap_y > 0.0,
+        intersection: (overlap_x > 0.0 && overlap_y > 0.0).then_some(Band {
+            x_m: p[0].x_m.max(band.x_m),
+            y_m: p[0].y_m.max(band.y_m),
+            width_m: overlap_x,
+            depth_m: overlap_y,
+        }),
     };
     if !measurement.footprint_m2.is_finite() || !measurement.overlap_m2.is_finite() {
         return Err(EditError::InvalidInput);
