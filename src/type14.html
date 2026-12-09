@@ -4,10 +4,15 @@
 .comparison figure {margin:0}
 .comparison svg {aspect-ratio:1;max-height:none}
 .orbit-preview {margin-block:1.5rem}
+.studio-nav {display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0}
+.studio-nav a {color:inherit}
+table {border-collapse:collapse;width:100%}
+th,td {padding:.5rem;text-align:left;border-bottom:1px solid #9cb8a6}
+.table-scroll {overflow-x:auto}
 @page {size:A3 landscape;margin:12mm}
 @media print {
   body {margin:0;max-width:none;padding:0;background:#fff;print-color-adjust:exact}
-  form,button,#which,.orbit-preview {display:none}
+  form,button,#which,.orbit-preview,.studio-nav,#carry {display:none}
   h1,h2 {margin:.3rem 0}
   .comparison {grid-template-columns:1fr 1fr}
   .comparison svg {display:block;width:auto;height:140mm;margin:auto}
@@ -18,10 +23,13 @@
 }
 </style></head>
 <body><h1>Type 14 — ders örneği</h1><p>72 × 48 m K1 örneği; bu görünüm Anıtkabir saha ölçümü değildir.</p>
+<nav class="studio-nav" aria-label="Stüdyo araçları">
+<a href="#form">Düzenle</a><a href="#status">Kontrol et</a><a href="#comparison">Karşılaştır</a><a href="#carry">Taşı</a>
+</nav>
 <button id="a" type="button">Alternatif A</button><button id="b" type="button">Alternatif B</button><strong id="which"></strong>
 <form id="form"><fieldset><legend>Platform</legend>
 <label>X (m)<input id="x_m" type="number" step="any" required></label><label>Y (m)<input id="y_m" type="number" step="any" required></label><label>Genişlik (m)<input id="width_m" type="number" step="any" min="0.001" required></label><label>Derinlik (m)<input id="depth_m" type="number" step="any" min="0.001" required></label><label>Yükseklik (m)<input id="height_m" type="number" step="any" min="0.001" required></label><label>Yaya şeridi başlangıcı Y (m)<input id="route_y" type="number" step="any" required></label><label>Şerit genişliği (m)<input id="route_depth" type="number" step="any" min="0.001" required></label><button id="apply" type="submit">Uygula</button><button id="cancel" type="button">Değişiklikleri iptal et</button><button id="undo" type="button">Son uygulamayı geri al</button></fieldset></form>
-<p id="status" role="status">Yükleniyor…</p>
+<p id="status" role="status" tabindex="-1">Yükleniyor…</p>
 <h2>Dolaşım planı</h2>
 <p><small>Mavi: yaya şeridi. Yeşil: platform. Kahverengi: oturma. Daire: ağaç. Tarama: çakışma. A–A′: şerit orta çizgisi. +X sağa, +Y aşağı. Coğrafi kuzey doğrulanmadı.</small></p>
 <svg id="plan" viewBox="-6 -6 85 64" role="img" aria-label="Ölçülü dolaşım planı"></svg>
@@ -38,16 +46,26 @@
 <svg id="section" viewBox="0 0 88 37" role="img" aria-label="Platform giriş kotu ve zemin referansı"></svg>
 <section id="comparison"><h2>Ortografik A/B karşılaştırması</h2>
 <p id="comparison-status" role="status"></p>
+<div class="table-scroll"><table aria-label="Platform ve yaya şeridi karşılaştırması">
+<thead><tr><th scope="col">Alternatif</th><th scope="col">Platform köşesi (m)</th><th scope="col">Alan (m²)</th><th scope="col">Çakışma (m²)</th><th scope="col">Kontrol</th></tr></thead>
+<tbody id="comparison-values"></tbody>
+</table></div>
 <div class="comparison">
 <figure><figcaption>Alternatif A</figcaption><svg id="compare-a" viewBox="-50 -50 100 100" role="img" aria-label="Alternatif A ortografik görünümü"></svg></figure>
 <figure><figcaption>Alternatif B</figcaption><svg id="compare-b" viewBox="-50 -50 100 100" role="img" aria-label="Alternatif B ortografik görünümü"></svg></figure>
 </div>
 </section>
+<section id="carry">
+<h2>Taşı</h2>
+<p>Uygulanan iki alternatifi, seçimi ve kamerayı bu tarayıcıda bir inceleme noktası olarak saklayın.</p>
+<button id="freeze" type="button" disabled>İnceleme noktasını dondur</button>
+<button id="restore" type="button" disabled>İnceleme noktasını geri yükle</button>
+<p id="carry-status" role="status"></p>
+</section>
 <script>
-const initial={x_m:0,y_m:19,width_m:24,depth_m:10,height_m:.15}, states=[{...initial},{...initial,x_m:40}], bands=[{x_m:0,y_m:21,width_m:72,depth_m:6},{x_m:0,y_m:21,width_m:72,depth_m:6}], history=[null,null],site={width_m:72,depth_m:48}; let active=0,busy=false;
+const initial={x_m:24,y_m:19,width_m:24,depth_m:10,height_m:.15}, states=[{...initial},{...initial,y_m:27}], bands=[{x_m:0,y_m:21,width_m:72,depth_m:6},{x_m:0,y_m:21,width_m:72,depth_m:6}], history=[null,null],site={width_m:72,depth_m:48}; let active=0,busy=false;
 const el=id=>document.getElementById(id), fields=['x_m','y_m','width_m','depth_m','height_m'];
 function draw(d){fields.forEach(k=>el(k).value=d[k]);el('route_y').value=bands[active].y_m;el('route_depth').value=bands[active].depth_m;el('which').textContent='Seçili: '+(active?'B · event-b':'A · event-a')}
-
 
 const orbit = { azimuth: -35, elevation: 35 };
 let drawing;
@@ -64,24 +82,43 @@ function drawPlan({mesh, section, review, trees, seats}) {
     const [start, right, opposite] = mesh.vertices;
     const band = bands[active];
     const rect = (x, y, width, depth, fill) =>
+
         `<rect x="${x}" y="${y}" width="${width}" height="${depth}" fill="${fill}"/>`;
     const overlap = review.measurement.intersection;
     el('plan').innerHTML = `
+
         <defs><pattern id="hatch" width="1" height="1" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+
         <line y2="1" stroke="#b92020" stroke-width=".4"/></pattern></defs>
+
         ${rect(0, 0, site.width_m, site.depth_m, '#e8eee7')}
+
         ${rect(band.x_m, band.y_m, band.width_m, band.depth_m, '#aacbdc')}
+
         ${trees.map(([x,y]) => `<circle cx="${x}" cy="${y}" r="1.3" fill="#658b60"/>`).join('')}
+
         ${seats.map(s => rect(s.x_m, s.y_m, s.width_m, s.depth_m, '#79543c')).join('')}
+
         ${rect(start.x_m, start.y_m, right.x_m - start.x_m, opposite.y_m - start.y_m, '#5b9372')}
+
         ${overlap ? rect(overlap.x_m, overlap.y_m, overlap.width_m, overlap.depth_m, 'url(#hatch)') : ''}
+
         ${line(0, section.y_m, site.width_m, section.y_m, 'stroke-dasharray="1.2 .8"')}
+
         ${label(-4, section.y_m - 1, 'A')}
+
         ${label(site.width_m + 1, section.y_m - 1, 'A′')}
+        ${label(0, band.y_m - 1, 'Giriş 1')}
+        ${label(62, band.y_m - 1, 'Giriş 2')}
+
         ${label(0, -2, selection() + ' · 72 × 48 m')}
+
         ${line(0, 52, 10, 52)}${line(0, 51, 0, 53)}${line(10, 51, 10, 53)}
+
         ${label(12, 53, '10 m')}
+
         ${label(62, 53, '+X →')}
+
         ${label(62, 56, '+Y ↓')}`;
 }
 
@@ -91,39 +128,64 @@ function drawOrbit({mesh, review, trees, seats}, svg = el('volume'), index = act
     const elv = orbit.elevation * Math.PI / 180;
     const sin = Math.sin(az), cos = Math.cos(az);
     const project = ({x_m, y_m, z_m}) => {
+
         const x = x_m - site.width_m / 2;
+
         const y = y_m - site.depth_m / 2;
+
         const depth = x * sin + y * cos;
+
         return {x: x * cos - y * sin,
+
             y: depth * Math.sin(elv) - z_m * Math.cos(elv),
+
             depth: depth * Math.cos(elv) + z_m * Math.sin(elv)};
     };
     const polygon = (points, fill, attrs = '') =>
+
         `<polygon points="${points.map(project).map(({x,y}) => `${x},${y}`).join(' ')}" fill="${fill}" ${attrs}/>`;
     const ground = (x_m, y_m) => ({x_m, y_m, z_m: 0});
     const patch = (x,y,w,d) => [ground(x,y), ground(x+w,y), ground(x+w,y+d), ground(x,y+d)];
     const faces = mesh.faces.slice(1).map((indices, i) => {
+
         const points = indices.map(index => mesh.vertices[index]);
+
         const depth = points.reduce((sum, point) => sum + project(point).depth, 0) / points.length;
+
         return {points, depth, fill: i === 0 ? '#5b9372' : '#315e48'};
     }).sort((a,b) => a.depth - b.depth);
     const overlap = review.measurement.intersection;
     const hatch = svg.id + '-hatch';
     svg.innerHTML = `
+
         <defs><pattern id="${hatch}" width="1" height="1" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+
         <line y2="1" stroke="#b92020" stroke-width=".38"/></pattern></defs>
+
         ${polygon(patch(0,0,site.width_m,site.depth_m), '#e8eee7', 'stroke="#36564b" stroke-width=".25"')}
+
         ${polygon(patch(band.x_m,band.y_m,band.width_m,band.depth_m), '#aacbdc')}
+
         ${seats.map(s => polygon(patch(s.x_m,s.y_m,s.width_m,s.depth_m), '#79543c')).join('')}
+
         ${faces.map(face => polygon(face.points, face.fill, 'stroke="#315e48" stroke-width=".08"')).join('')}
+
         ${overlap ? polygon(patch(overlap.x_m, overlap.y_m, overlap.width_m, overlap.depth_m)
+
             .map(point => ({...point, z_m: review.measurement.threshold_m})), `url(#${hatch})`) : ''}
+
         ${trees.map(([x,y]) => {
+
             const base = project(ground(x,y));
+
             const top = project({x_m:x,y_m:y,z_m:3});
+
             return line(base.x,base.y,top.x,top.y) + `<circle cx="${top.x}" cy="${top.y}" r="1.6" fill="#658b60"/>`;
+
         }).join('')}
+
         ${label(-46,-45,variant(index) + (review.outside_site ? " · Saha dışında — taslak" : ""))}
+
         ${label(-46,46,`Azimut ${orbit.azimuth}° · Eğim ${orbit.elevation}°`)}`;
 }
 
@@ -138,22 +200,39 @@ function drawSection({section, review}) {
     const cut = el('section');
     cut.setAttribute('viewBox', `0 ${top} 88 ${37 - top}`);
     cut.innerHTML = `
+
         ${label(6, top + 4, `A–A′ · ${selection()} · Y = ${metres(section.y_m)} m · bakış +Y`)}
+
         ${line(6, y(ground), x(site.width_m), y(ground))}
+
         ${label(6, 28, 'Giriş 1 · 0 m')}
+
         ${label(60, 28, 'Giriş 2 · 72 m')}
+
         ${line(6, 32, 16, 32)}${line(6,31,6,33)}${line(16,31,16,33)}
+
         ${label(18, 33, '10 m yatay · düşey ×10')}
+
         ${label(62, 33, 'Z = 0.00 m')}
+
         ${deck ? (() => {
+
             const left = deck[0].x_m, right = deck[1].x_m;
+
             const dimY = y(threshold) - 4;
+
             return `<polygon points="${deck.map(p => `${x(p.x_m)},${y(p.z_m)}`).join(' ')}" fill="#5b9372"/>
-                ${line(x(left), dimY, x(right), dimY)}
-                ${line(x(left), dimY-1, x(left), dimY+1)}
-                ${line(x(right), dimY-1, x(right), dimY+1)}
-                ${label(x(left), dimY - 1.5, metres(right-left) + ' m')}
-                ${label(Math.min(x(right) + 1, 74), y(threshold) - 1, '+' + metres(threshold) + ' m')}`;
+
+        ${line(x(left), dimY, x(right), dimY)}
+
+        ${line(x(left), dimY-1, x(left), dimY+1)}
+
+        ${line(x(right), dimY-1, x(right), dimY+1)}
+
+        ${label(x(left), dimY - 1.5, metres(right-left) + ' m')}
+
+        ${label(Math.min(x(right) + 1, 74), y(threshold) - 1, '+' + metres(threshold) + ' m')}`;
+
         })() : label(23, 18, 'Platform kesit dışında')}`;
 }
 
@@ -168,73 +247,163 @@ el('orbit-right').onclick = () => updateOrbit(15, 0);
 el('orbit-up').onclick = () => updateOrbit(0, 10);
 el('orbit-down').onclick = () => updateOrbit(0, -10);
 
-const comparison = [null, null];
+const checkpointKey = 'crp445.type14.p07-checkpoint/1';
+let study;
+let checkpoint;
 
-async function requestDrawing(index, candidate, band) {
-    const response = await fetch('/api/type14', {
+async function requestStudy(placements) {
+    const response = await fetch('/api/type14/study', {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({id:index ? 'event-b' : 'event-a', previous:states[index], candidate, band, site})
+        body: JSON.stringify({placements, site})
     });
     if (!response.ok) throw Error(await response.text());
     return response.json();
 }
 
+function placements() {
+    return states.map((deck, index) => ({deck, band:bands[index]}));
+}
+
 function drawComparison() {
-    if (comparison.some(data => !data)) return;
-    drawOrbit(comparison[0], el('compare-a'), 0);
-    drawOrbit(comparison[1], el('compare-b'), 1);
-    el('comparison-status').textContent = 'A/B · ortak ortografik çerçeve';
+    if (!study) return;
+    study.drawings.forEach((data, index) => drawOrbit(data, el(index ? 'compare-b' : 'compare-a'), index));
+    const {same_deck_size, same_band, lower_overlap, can_freeze} = study.comparison;
+    const body = el('comparison-values');
+    body.replaceChildren();
+    study.drawings.forEach(({review}, index) => {
+        const {measurement, outside_site} = review;
+        const deck = states[index];
+        const row = body.insertRow();
+        const name = document.createElement('th');
+        name.scope = 'row';
+        name.textContent = variant(index);
+        row.append(name);
+        for (const value of [
+            `X ${metres(deck.x_m)} · Y ${metres(deck.y_m)}`,
+            metres(measurement.footprint_m2),
+            metres(measurement.overlap_m2),
+            outside_site ? 'Saha dışında — taslak' : measurement.conflict ? 'Çakışma var' : 'Çakışma yok'
+        ]) row.insertCell().textContent = value;
+    });
+    const message = !can_freeze ? 'Taslak: platformu ve yaya şeridini saha içine alın.' :
+        !same_deck_size || !same_band ? 'Konumu karşılaştırmak için platform ölçülerini ve yaya şeritlerini eşitleyin.' :
+        lower_overlap === null ? 'İki yerleşimin çakışma alanı eşit.' :
+        `${variant(lower_overlap)} yaya şeridinde daha az yer kaplıyor.`;
+    el('comparison-status').textContent = message;
 }
 
-async function loadComparison() {
-    el('comparison-status').textContent = 'Yükleniyor…';
-    try {
-        await Promise.all(states.map(async (deck, index) => {
-            if (comparison[index]) return;
-            const band = bands[index];
-            const data = await requestDrawing(index, deck, band);
-            if (states[index] === deck && bands[index] === band) comparison[index] = data;
-        }));
-        drawComparison();
-    } catch {
-        el('comparison-status').textContent = 'Karşılaştırma yüklenemedi. Sayfayı yenileyin.';
-    }
+function drawSelection() {
+    draw(states[active]);
+    if (!study) return;
+    drawing = study.drawings[active];
+    drawPlan(drawing);
+    drawOrbit(drawing);
+    drawSection(drawing);
+    const {measurement, outside_site} = drawing.review;
+    el('status').textContent = (outside_site ? 'Saha dışında — taslak. ' : '') +
+        `Platform: ${metres(measurement.footprint_m2)} m² · Çakışma: ${metres(measurement.overlap_m2)} m² · ` +
+        (measurement.conflict ? 'Çakışma var' : 'Çakışma yok') +
+        ` · Giriş kotu: +${metres(measurement.threshold_m)} m`;
 }
 
-async function evaluate(candidate, band = bands[active], save = false, index = active) {
+function lockStudy(locked) {
+    busy = locked;
+    el('apply').disabled = el('a').disabled = el('b').disabled = locked;
+    el('freeze').disabled = locked || !study?.comparison.can_freeze;
+    el('restore').disabled = locked || !checkpoint;
+}
+
+function applyStudy(next, result, index) {
+    next.forEach(({deck, band}, i) => {
+        states[i] = deck;
+        bands[i] = band;
+    });
+    study = result;
+    active = index;
+    drawSelection();
+    drawComparison();
+}
+
+async function evaluate(candidate, band, save = false) {
     if (busy) return false;
-    busy = true;
-    el('apply').disabled = el('a').disabled = el('b').disabled = true;
+    lockStudy(true);
+    const index = active;
+    const previous = placements();
+    const next = [...previous];
+    next[index] = {deck:candidate, band};
     try {
-        const data = await requestDrawing(index, candidate, band);
-        const {measurement, outside_site} = data.review;
-        if (save) history[index] = {deck:states[index], band:bands[index]};
-        active = index;
-        states[index] = candidate;
-        bands[index] = band;
-        draw(candidate);
-        drawing = comparison[index] = data;
-        drawPlan(data);
-        drawOrbit(data);
-        drawSection(data);
-        drawComparison();
-        el('status').textContent = (outside_site ? 'Saha dışında — taslak. ' : '') +
-            `Platform: ${metres(measurement.footprint_m2)} m² · Çakışma: ${metres(measurement.overlap_m2)} m² · ` +
-            (measurement.conflict ? 'Çakışma var' : 'Çakışma yok') +
-            ` · Giriş kotu: +${metres(measurement.threshold_m)} m`;
+        const result = await requestStudy(next);
+        if (save) history[index] = previous[index];
+        applyStudy(next, result, index);
         return true;
     } catch (error) {
         draw(states[active]);
-        el('status').textContent = 'Girdi reddedildi; önceki platform korundu. ' + error.message;
+        el('status').textContent = 'Girdi reddedildi. Önceki platform korundu. ' + error.message;
         return false;
     } finally {
-        busy = false;
-        el('apply').disabled = el('a').disabled = el('b').disabled = false;
+        lockStudy(false);
     }
 }
-el('form').onsubmit=e=>{e.preventDefault();const candidate=Object.fromEntries(fields.map(k=>[k,Number(el(k).value)]));const band={...bands[active],y_m:Number(el('route_y').value),depth_m:Number(el('route_depth').value)};void evaluate(candidate,band,true)};
-el('cancel').onclick=()=>draw(states[active]);el('undo').onclick=async()=>{const index=active;const prior=history[index];if(prior && await evaluate(prior.deck,prior.band)) history[index]=null};
-for(const [id,index] of [['a',0],['b',1]])el(id).onclick=()=>void evaluate(states[index],bands[index],false,index);
-draw(states[0]);void evaluate(states[0]).then(loadComparison);
+
+el('form').onsubmit = event => {
+    event.preventDefault();
+    const candidate = Object.fromEntries(fields.map(key => [key, Number(el(key).value)]));
+    const band = {...bands[active], y_m:Number(el('route_y').value), depth_m:Number(el('route_depth').value)};
+    void evaluate(candidate, band, true);
+};
+el('cancel').onclick = () => draw(states[active]);
+el('undo').onclick = async () => {
+    const index = active;
+    const prior = history[index];
+    if (prior && await evaluate(prior.deck, prior.band)) history[index] = null;
+};
+for (const [id,index] of [['a',0],['b',1]]) {
+    el(id).onclick = () => {
+        if (busy) return;
+        active = index;
+        drawSelection();
+    };
+}
+el('freeze').onclick = () => {
+    if (busy || !study?.comparison.can_freeze) return;
+    const snapshot = {placements:placements(), active, camera:{...orbit}};
+    try {
+        localStorage.setItem(checkpointKey, JSON.stringify(snapshot));
+        checkpoint = snapshot;
+        el('carry-status').textContent = `Donduruldu · ${selection()} · A ve B saklandı.`;
+    } catch {
+        el('carry-status').textContent = 'Tarayıcı inceleme noktasını saklayamadı.';
+    }
+    lockStudy(false);
+};
+el('restore').onclick = async () => {
+    if (busy || !checkpoint) return;
+    lockStudy(true);
+    try {
+        const {placements: saved, active: index, camera} = checkpoint;
+        if ((index !== 0 && index !== 1) || !Number.isFinite(camera?.azimuth) ||
+            Math.abs(camera.azimuth) > 180 || !Number.isFinite(camera.elevation) ||
+            camera.elevation < 10 || camera.elevation > 85) throw Error('Geçersiz seçim veya kamera.');
+        const result = await requestStudy(saved);
+        if (!result.comparison.can_freeze) throw Error('Kaydedilen durum saha dışında.');
+        orbit.azimuth = camera.azimuth;
+        orbit.elevation = camera.elevation;
+        history.fill(null);
+        applyStudy(saved, result, index);
+        el('carry-status').textContent = `Geri yüklendi · ${selection()} · A ve B doğrulandı.`;
+    } catch (error) {
+        el('carry-status').textContent = 'İnceleme noktası açılamadı. Önceki durum korundu. ' + error.message;
+    } finally {
+        lockStudy(false);
+    }
+};
+try {
+    checkpoint = JSON.parse(localStorage.getItem(checkpointKey));
+    if (checkpoint) el('carry-status').textContent = 'Bu tarayıcıda bir inceleme noktası var.';
+} catch {
+    el('carry-status').textContent = 'Saklanan inceleme noktası okunamadı.';
+}
+draw(states[0]);
+void evaluate(states[0], bands[0]);
 </script></body></html>

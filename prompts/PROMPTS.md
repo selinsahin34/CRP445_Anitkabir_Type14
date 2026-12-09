@@ -9,7 +9,7 @@
 | P04 | [prompts/P04_geometry.md](P04_geometry.md) | Partial geometry implemented; remaining checks pending |
 | P05 | [prompts/P05_editor.md](P05_editor.md) | Browser checks passed; pair reports review complete |
 | P06 | [P06_drawing.md](P06_drawing.md) | Teaching drawings, live K1 and A3 print checks PASS; partner review pending |
-| P07 | [P07_instruments.md](P07_instruments.md) | NOT_RUN |
+| P07 | [P07_instruments.md](P07_instruments.md) | Browser and contract checks PASS; navigator and partner review pending |
 | P08 | [P08_exchange.md](P08_exchange.md) | NOT_RUN |
 | P09 | [prompts/P09_signature.md](P09_signature.md) | NOT_RUN |
 | P10 | [prompts/P10_harden.md](P10_harden.md) | NOT_RUN |
@@ -42,3 +42,5 @@ Before a phase, adapt its draft against docs/BRIEF.md and commit the pair's chan
 | 2026-12-09 | P06 | Codex implementation and browser verification | Codex | cargo fmt --check, cargo test --locked (17 tests), JavaScript syntax and live K1 at port 7436 PASS. [Evidence](../docs/evidence/P06_drawing.md) | Partner review, saved screenshots and print preview NOT_RUN. Site preflight BLOCKED. | Working tree |
 
 | 2026-12-09 | P06 | Codex drawing and print verification | Codex | Chromium /type14 on port 7437: 24.00 m scale check, matched camera, variant isolation, K1, height, rejected width and draft warning PASS. Browser print generated two A3 landscape pages. [Evidence](../docs/evidence/P06_drawing.md) | Partner review NOT_RUN. Site preflight BLOCKED. | Working tree |
+
+| 2026-12-09 | P07 | Codex implementation and Chromium verification | Codex | 18 Rust tests PASS. A/B overlap 144/0 m². Moving A to Y = 27 m ties at zero and leaves B unchanged. Freezing, reloading and restoring both states, selection and camera passed. [Decision](../docs/DECISION.md) · [Evidence](../docs/evidence/P07_review.md) | Navigator-selected edit and partner review NOT_RUN. Site preflight BLOCKED. | Working tree |

@@ -50,41 +50,81 @@ struct SquareReply {
     seats: [square::Band; 2],
 }
 
+fn square_drawing(
+    id: String,
+    previous: square::Deck,
+    placement: square::Placement,
+    site: square::Site,
+) -> Result<SquareReply, square::EditError> {
+    let mut state = square::DeckState { id, deck: previous };
+    let review = square::apply_on_site(&mut state, placement.deck, placement.band, site)?;
+    let mesh = square::deck_mesh(state.deck)?;
+    let section = square::drawing_section(&mesh, placement.band);
+    Ok(SquareReply {
+        review,
+        mesh,
+        section,
+        trees: [[8.0, 7.0], [60.0, 39.0]],
+        seats: [
+            square::Band {
+                x_m: 10.0,
+                y_m: 15.0,
+                width_m: 4.0,
+                depth_m: 1.0,
+            },
+            square::Band {
+                x_m: 55.0,
+                y_m: 33.0,
+                width_m: 4.0,
+                depth_m: 1.0,
+            },
+        ],
+    })
+}
+
 async fn square_edit(Json(request): Json<SquareRequest>) -> Response {
-    let mut state = square::DeckState {
-        id: request.id,
-        deck: request.previous,
+    let placement = square::Placement {
+        deck: request.candidate,
+        band: request.band,
     };
-    match square::apply_on_site(&mut state, request.candidate, request.band, request.site) {
-        Ok(review) => match square::deck_mesh(state.deck) {
-            Ok(mesh) => {
-                let section = square::drawing_section(&mesh, request.band);
-                Json(SquareReply {
-                    review,
-                    mesh,
-                    section,
-                    trees: [[8.0, 7.0], [60.0, 39.0]],
-                    seats: [
-                        square::Band {
-                            x_m: 10.0,
-                            y_m: 15.0,
-                            width_m: 4.0,
-                            depth_m: 1.0,
-                        },
-                        square::Band {
-                            x_m: 55.0,
-                            y_m: 33.0,
-                            width_m: 4.0,
-                            depth_m: 1.0,
-                        },
-                    ],
-                })
-                .into_response()
-            }
-            Err(_) => refused("Invalid deck geometry."),
-        },
+    match square_drawing(request.id, request.previous, placement, request.site) {
+        Ok(drawing) => Json(drawing).into_response(),
         Err(_) => refused("Invalid dimensions or coordinates; previous deck retained."),
     }
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct SquareStudyRequest {
+    placements: [square::Placement; 2],
+    site: square::Site,
+}
+
+#[derive(Serialize)]
+struct SquareStudyReply {
+    drawings: [SquareReply; 2],
+    comparison: square::PlacementComparison,
+}
+
+async fn square_study(Json(request): Json<SquareStudyRequest>) -> Response {
+    let [a, b] = request.placements;
+    let site = request.site;
+    let (Ok(a_drawing), Ok(b_drawing)) = (
+        square_drawing("event-a".into(), a.deck, a, site),
+        square_drawing("event-b".into(), b.deck, b, site),
+    ) else {
+        return refused("Geçersiz ölçü veya konum. Önceki A/B durumu korundu.");
+    };
+    let comparison = square::compare_placements(
+        request.placements,
+        [a_drawing.review, b_drawing.review],
+        site,
+    );
+    Json(SquareStudyReply {
+        drawings: [a_drawing, b_drawing],
+        comparison,
+    })
+    .into_response()
 }
 
 fn refused(message: &'static str) -> Response {
@@ -162,6 +202,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             get(|| async { Html(include_str!("type14.html")) }),
         )
         .route("/api/type14", post(square_edit))
+        .route("/api/type14/study", post(square_study))
         .route("/api/render", post(render))
         .route(
             "/api/feasibility",

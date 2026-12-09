@@ -1,6 +1,63 @@
 use crp445_studio_starter::square::{
-    Band, Deck, DeckState, EditError, Site, apply_deck, apply_on_site, deck_mesh,
+    Band, Deck, DeckState, EditError, Placement, Site, apply_deck, apply_on_site,
+    compare_placements, deck_mesh,
 };
+
+#[test]
+fn placement_recommendation_requires_matched_in_bounds_options() {
+    let (deck, band) = k1();
+    let site = Site {
+        width_m: 72.0,
+        depth_m: 48.0,
+    };
+    let a = Placement { deck, band };
+    let b = Placement {
+        deck: Deck { y_m: 27.0, ..deck },
+        band,
+    };
+    let compare = |placements: [Placement; 2]| {
+        let reviews = placements.map(|placement| {
+            let mut state = DeckState {
+                id: "test-deck".into(),
+                deck: placement.deck,
+            };
+            apply_on_site(&mut state, placement.deck, placement.band, site).unwrap()
+        });
+        compare_placements(placements, reviews, site)
+    };
+    let matched = compare([a, b]);
+    assert!(matched.can_freeze);
+    assert_eq!(matched.lower_overlap, Some(1));
+    assert_eq!(compare([b, b]).lower_overlap, None);
+
+    let taller = Placement {
+        deck: Deck {
+            height_m: 0.45,
+            ..b.deck
+        },
+        ..b
+    };
+    let unmatched = compare([a, taller]);
+    assert!(!unmatched.same_deck_size);
+    assert_eq!(unmatched.lower_overlap, None);
+
+    let shifted = Placement {
+        band: Band { y_m: 22.0, ..band },
+        ..b
+    };
+    assert!(!compare([a, shifted]).same_band);
+    assert_eq!(compare([a, shifted]).lower_overlap, None);
+
+    let draft = Placement {
+        deck: Deck {
+            x_m: 70.0,
+            ..b.deck
+        },
+        ..b
+    };
+    assert!(!compare([a, draft]).can_freeze);
+    assert_eq!(compare([a, draft]).lower_overlap, None);
+}
 
 fn k1() -> (Deck, Band) {
     (

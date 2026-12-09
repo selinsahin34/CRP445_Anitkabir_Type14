@@ -62,6 +62,53 @@ pub struct SiteReview {
     pub outside_site: bool,
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct Placement {
+    pub deck: Deck,
+    pub band: Band,
+}
+
+#[derive(Serialize)]
+pub struct PlacementComparison {
+    pub same_deck_size: bool,
+    pub same_band: bool,
+    pub can_freeze: bool,
+    pub lower_overlap: Option<usize>,
+}
+
+/// Compare a translation only when the deck dimensions and route match.
+pub fn compare_placements(
+    placements: [Placement; 2],
+    reviews: [SiteReview; 2],
+    site: Site,
+) -> PlacementComparison {
+    let [a, b] = placements;
+    let same_deck_size = a.deck.width_m == b.deck.width_m
+        && a.deck.depth_m == b.deck.depth_m
+        && a.deck.height_m == b.deck.height_m;
+    let same_band = a.band == b.band;
+    let can_freeze = placements.iter().zip(reviews).all(|(placement, review)| {
+        let band = placement.band;
+        !review.outside_site
+            && band.x_m >= 0.0
+            && band.y_m >= 0.0
+            && band.x_m + band.width_m <= site.width_m
+            && band.y_m + band.depth_m <= site.depth_m
+    });
+    let [a_review, b_review] = reviews;
+    let difference = a_review.measurement.overlap_m2 - b_review.measurement.overlap_m2;
+    let lower_overlap =
+        (can_freeze && same_deck_size && same_band && difference.abs() > TOLERANCE_M)
+            .then_some(usize::from(difference > 0.0));
+    PlacementComparison {
+        same_deck_size,
+        same_band,
+        can_freeze,
+        lower_overlap,
+    }
+}
+
 #[derive(Serialize)]
 pub struct DrawingSection {
     pub y_m: f64,
